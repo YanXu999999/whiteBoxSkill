@@ -1,0 +1,1042 @@
+{
+  "schema": "level-whitebox/ruler/1",
+  "source": "level.json: tests/fixtures/L01_Level.json",
+  "units": {
+    "geometry": "m",
+    "values": "cm",
+    "slope": "deg"
+  },
+  "metrics": {
+    "capsuleRadius": 42.0,
+    "capsuleHalfHeight": 96.0,
+    "walkSpeed": 600.0,
+    "runSpeed": 900.0,
+    "jumpZ": 420.0,
+    "gravity": -1960.0,
+    "apexHangTime": 0.2,
+    "maxStep": 45.0,
+    "maxSlopeDeg": 44.0,
+    "cameraArm": 300.0
+  },
+  "derived": {
+    "characterHeight": 192.0,
+    "jumpHeight": 84.2,
+    "airTime": 0.7074,
+    "jumpDistance": 636.66,
+    "travelSpeed": 900.0,
+    "speedBasis": "runSpeed"
+  },
+  "values": {
+    "door": {
+      "widthCm": 104.0,
+      "heightCm": 202.0,
+      "baseWidthCm": 104.0,
+      "baseHeightCm": 202.0,
+      "widthScale": 1.0,
+      "heightScale": 1.0
+    },
+    "jumpableRailing": {
+      "heightCm": 80.0,
+      "basis": "jumpHeight 84.20 → 向下取整到 5 cm"
+    },
+    "jumpableStep": {
+      "heightCm": 80.0,
+      "basis": "jumpHeight 84.20 → 向下取整到 5 cm"
+    },
+    "climbableSlope": {
+      "slopeDeg": 44.0,
+      "riseM": 2.0,
+      "runM": 2.08,
+      "basis": "maxSlopeDeg 44.00 → 向下取整到 1°；水平距离向上取整到 1 cm（RampSize 按整厘米量化，实际坡角 ≤ 上限）"
+    },
+    "blockedRailingWindow": {
+      "heightCm": 105.0,
+      "baseHeightCm": 105.0,
+      "basis": "可跳上限 80 × 1.3 → 向上取整到 5 cm"
+    },
+    "blockedStep": {
+      "heightCm": 105.0,
+      "baseHeightCm": 105.0,
+      "basis": "可跳上限 80 × 1.3 → 向上取整到 5 cm"
+    },
+    "blockedSlope": {
+      "slopeDeg": 58.0,
+      "riseM": 2.0,
+      "runM": 1.24,
+      "basis": "可上坡度 44° × 1.3 → 向上取整到 1°；水平距离向下取整到 1 cm（实际坡角 ≥ 声明值）"
+    },
+    "maxJumpDistance": {
+      "gapCm": 636.7,
+      "safeCm": 445.7,
+      "airTime": 0.7074,
+      "speed": 900.0,
+      "speedBasis": "runSpeed",
+      "basis": "airTime 0.7074 s × 900 cm/s（runSpeed）"
+    },
+    "ceiling": {
+      "innerHeightCm": 432.0,
+      "baseInnerHeightCm": 288.0,
+      "raiseScale": 1.5,
+      "basis": "1.5 × 角色包络高 192 → ×1.5（用户拍板抬高）"
+    },
+    "freeStep": {
+      "heightCm": 45.0,
+      "basis": "maxStep 45.00 → 向下取整到 5 cm"
+    }
+  },
+  "layout": {
+    "pitchM": 14.0,
+    "corridorHalfWidthM": 6.0,
+    "platformHalfWidthM": 2.5,
+    "labelY": -4.3,
+    "labelZ": 0.06,
+    "labelSize": 44.0,
+    "labelRotation": {
+      "pitch": 90.0,
+      "yaw": 180.0,
+      "roll": 0.0
+    },
+    "spawn": {
+      "x": -8.0,
+      "y": 0.0,
+      "z": 1.0,
+      "yaw": 0.0
+    },
+    "stationCount": 10,
+    "doorWidthScale": 1.0,
+    "doorHeightScale": 1.0,
+    "blockedMinHeightCm": 0.0,
+    "curve": "沿 +X 从左到右，间距 14 m",
+    "stationOrder": [
+      "R01",
+      "R02",
+      "R05",
+      "R03",
+      "R06",
+      "R04",
+      "R07",
+      "R08",
+      "R09",
+      "R10"
+    ],
+    "axis": "x",
+    "baseZ": 0.0,
+    "terrain": {
+      "enabled": false,
+      "z": -1.0,
+      "sizeM": 300
+    }
+  },
+  "legend": {
+    "floor": {
+      "color": [0.871, 0.859, 0.827],
+      "label": "可走面"
+    },
+    "platform": {
+      "color": [0.918, 0.906, 0.882],
+      "label": "抬高面"
+    },
+    "wall": {
+      "color": [0.451, 0.490, 0.533],
+      "label": "阻挡"
+    },
+    "ramp": {
+      "color": [0.824, 0.761, 0.647],
+      "label": "坡道"
+    },
+    "stair": {
+      "color": [0.702, 0.639, 0.518],
+      "label": "楼梯"
+    }
+  },
+  "stations": [
+    {
+      "id": "R01",
+      "index": 1,
+      "name": "门",
+      "mechanism": "door",
+      "x": 0.0,
+      "verdict": "可通行（最小门洞）",
+      "values": {
+        "widthCm": 104.0,
+        "heightCm": 202.0,
+        "baseWidthCm": 104.0,
+        "baseHeightCm": 202.0,
+        "widthScale": 1.0,
+        "heightScale": 1.0
+      },
+      "labelId": "R01_t01",
+      "shapeIds": [
+        "R01_s01",
+        "R01_s02",
+        "R01_s03"
+      ]
+    },
+    {
+      "id": "R02",
+      "index": 2,
+      "name": "可跳跃栏杆",
+      "mechanism": "jumpable_railing",
+      "x": 14.0,
+      "verdict": "可跳越（上限）",
+      "values": {
+        "heightCm": 80.0,
+        "basis": "jumpHeight 84.20 → 向下取整到 5 cm"
+      },
+      "labelId": "R02_t01",
+      "shapeIds": [
+        "R02_s01"
+      ]
+    },
+    {
+      "id": "R05",
+      "index": 3,
+      "name": "不可跳跃栏杆/窗口",
+      "mechanism": "blocked_railing_window",
+      "x": 28.0,
+      "verdict": "不可跳越（上限 ×1.3）",
+      "values": {
+        "heightCm": 105.0,
+        "baseHeightCm": 105.0,
+        "basis": "可跳上限 80 × 1.3 → 向上取整到 5 cm",
+        "windowSillCm": 105.0,
+        "windowTopCm": 255.0
+      },
+      "labelId": "R05_t01",
+      "shapeIds": [
+        "R05_s01",
+        "R05_s02",
+        "R05_s03",
+        "R05_s04",
+        "R05_s05"
+      ]
+    },
+    {
+      "id": "R03",
+      "index": 4,
+      "name": "可跳上台阶",
+      "mechanism": "jumpable_step",
+      "x": 42.0,
+      "verdict": "可跳上（上限）",
+      "values": {
+        "heightCm": 80.0,
+        "basis": "jumpHeight 84.20 → 向下取整到 5 cm"
+      },
+      "labelId": "R03_t01",
+      "shapeIds": [
+        "R03_s01"
+      ]
+    },
+    {
+      "id": "R06",
+      "index": 5,
+      "name": "不可跳上台阶",
+      "mechanism": "blocked_step",
+      "x": 56.0,
+      "verdict": "不可跳上（上限 ×1.3）",
+      "values": {
+        "heightCm": 105.0,
+        "baseHeightCm": 105.0,
+        "basis": "可跳上限 80 × 1.3 → 向上取整到 5 cm"
+      },
+      "labelId": "R06_t01",
+      "shapeIds": [
+        "R06_s01"
+      ]
+    },
+    {
+      "id": "R04",
+      "index": 6,
+      "name": "可上坡度",
+      "mechanism": "climbable_slope",
+      "x": 70.0,
+      "verdict": "可上（maxSlopeDeg）",
+      "values": {
+        "slopeDeg": 44.0,
+        "riseM": 2.0,
+        "runM": 2.08,
+        "basis": "maxSlopeDeg 44.00 → 向下取整到 1°；水平距离向上取整到 1 cm（RampSize 按整厘米量化，实际坡角 ≤ 上限）"
+      },
+      "labelId": "R04_t01",
+      "shapeIds": [
+        "R04_s01",
+        "R04_s02",
+        "R04_s03"
+      ]
+    },
+    {
+      "id": "R07",
+      "index": 7,
+      "name": "不可上坡度",
+      "mechanism": "blocked_slope",
+      "x": 84.0,
+      "verdict": "不可上（上限 ×1.3）",
+      "values": {
+        "slopeDeg": 58.0,
+        "riseM": 2.0,
+        "runM": 1.24,
+        "basis": "可上坡度 44° × 1.3 → 向上取整到 1°；水平距离向下取整到 1 cm（实际坡角 ≥ 声明值）"
+      },
+      "labelId": "R07_t01",
+      "shapeIds": [
+        "R07_s01",
+        "R07_s02",
+        "R07_s03"
+      ]
+    },
+    {
+      "id": "R08",
+      "index": 8,
+      "name": "最长可跳跃距离",
+      "mechanism": "max_jump_distance",
+      "x": 98.0,
+      "verdict": "理论极限（0.7 安全跨距 446 cm）",
+      "values": {
+        "gapCm": 636.7,
+        "safeCm": 445.7,
+        "airTime": 0.7074,
+        "speed": 900.0,
+        "speedBasis": "runSpeed",
+        "basis": "airTime 0.7074 s × 900 cm/s（runSpeed）"
+      },
+      "labelId": "R08_t01",
+      "shapeIds": [
+        "R08_s01",
+        "R08_s02"
+      ]
+    },
+    {
+      "id": "R09",
+      "index": 9,
+      "name": "室内天花板",
+      "mechanism": "ceiling",
+      "x": 112.0,
+      "verdict": "最小室内净高",
+      "values": {
+        "innerHeightCm": 432.0,
+        "baseInnerHeightCm": 288.0,
+        "raiseScale": 1.5,
+        "basis": "1.5 × 角色包络高 192 → ×1.5（用户拍板抬高）"
+      },
+      "labelId": "R09_t01",
+      "shapeIds": [
+        "R09_s01",
+        "R09_s02",
+        "R09_s03",
+        "R09_s04",
+        "R09_s05",
+        "R09_s06",
+        "R09_s07"
+      ]
+    },
+    {
+      "id": "R10",
+      "index": 10,
+      "name": "无障碍落差",
+      "mechanism": "free_step",
+      "x": 126.0,
+      "verdict": "可走上（不用跳）",
+      "values": {
+        "heightCm": 45.0,
+        "basis": "maxStep 45.00 → 向下取整到 5 cm"
+      },
+      "labelId": "R10_t01",
+      "shapeIds": [
+        "R10_s01"
+      ]
+    }
+  ],
+  "shapes": [
+    {
+      "id": "R00_s01",
+      "kind": "floor",
+      "stationId": "R00",
+      "areaId": "R00",
+      "aabb": [
+        -10.0,
+        98.0,
+        -6.0,
+        6.0,
+        -0.4,
+        0.0
+      ],
+      "rot": 0,
+      "note": "主走道（西）"
+    },
+    {
+      "id": "R00_s02",
+      "kind": "floor",
+      "stationId": "R00",
+      "areaId": "R00",
+      "aabb": [
+        104.367,
+        134.0,
+        -6.0,
+        6.0,
+        -0.4,
+        0.0
+      ],
+      "rot": 0,
+      "note": "主走道（东）"
+    },
+    {
+      "id": "R00_s03",
+      "kind": "wall",
+      "stationId": "R00",
+      "areaId": "R00",
+      "aabb": [
+        -10.0,
+        134.0,
+        -6.3,
+        -6.0,
+        -2.5,
+        3.0
+      ],
+      "rot": 0,
+      "note": "边界墙（南）"
+    },
+    {
+      "id": "R00_s04",
+      "kind": "wall",
+      "stationId": "R00",
+      "areaId": "R00",
+      "aabb": [
+        -10.0,
+        134.0,
+        6.0,
+        6.3,
+        -2.5,
+        3.0
+      ],
+      "rot": 0,
+      "note": "边界墙（北）"
+    },
+    {
+      "id": "R01_s01",
+      "kind": "wall",
+      "stationId": "R01",
+      "areaId": "R01",
+      "aabb": [
+        -0.3,
+        0.3,
+        -2.5,
+        -0.52,
+        0.0,
+        3.2
+      ],
+      "rot": 0,
+      "note": "门垛（左）"
+    },
+    {
+      "id": "R01_s02",
+      "kind": "wall",
+      "stationId": "R01",
+      "areaId": "R01",
+      "aabb": [
+        -0.3,
+        0.3,
+        0.52,
+        2.5,
+        0.0,
+        3.2
+      ],
+      "rot": 0,
+      "note": "门垛（右）"
+    },
+    {
+      "id": "R01_s03",
+      "kind": "wall",
+      "stationId": "R01",
+      "areaId": "R01",
+      "aabb": [
+        -0.3,
+        0.3,
+        -0.52,
+        0.52,
+        2.02,
+        3.2
+      ],
+      "rot": 0,
+      "note": "门楣"
+    },
+    {
+      "id": "R02_s01",
+      "kind": "wall",
+      "stationId": "R02",
+      "areaId": "R02",
+      "aabb": [
+        13.9,
+        14.1,
+        -2.5,
+        2.5,
+        0.0,
+        0.8
+      ],
+      "rot": 0,
+      "note": "可跳越栏杆（3C 上限）"
+    },
+    {
+      "id": "R03_s01",
+      "kind": "platform",
+      "stationId": "R03",
+      "areaId": "R03",
+      "aabb": [
+        42.0,
+        48.0,
+        -2.5,
+        2.5,
+        0.0,
+        0.8
+      ],
+      "rot": 0,
+      "note": "可跳上台阶（3C 上限）"
+    },
+    {
+      "id": "R04_s01",
+      "kind": "ramp",
+      "stationId": "R04",
+      "areaId": "R04",
+      "aabb": [
+        68.0,
+        70.08,
+        -2.5,
+        2.5,
+        0.0,
+        2.0
+      ],
+      "rot": 0,
+      "note": "上坡 44°（升 2.0 m / 水平 2.08 m）"
+    },
+    {
+      "id": "R04_s02",
+      "kind": "floor",
+      "stationId": "R04",
+      "areaId": "R04",
+      "aabb": [
+        70.08,
+        71.58,
+        -2.5,
+        2.5,
+        0.0,
+        2.0
+      ],
+      "rot": 0,
+      "note": "坡顶平台"
+    },
+    {
+      "id": "R04_s03",
+      "kind": "ramp",
+      "stationId": "R04",
+      "areaId": "R04",
+      "aabb": [
+        71.58,
+        73.66,
+        -2.5,
+        2.5,
+        0.0,
+        2.0
+      ],
+      "rot": 180,
+      "note": "下坡（rot=180，回到 z=0）"
+    },
+    {
+      "id": "R05_s01",
+      "kind": "wall",
+      "stationId": "R05",
+      "areaId": "R05",
+      "aabb": [
+        27.9,
+        28.1,
+        -2.5,
+        0.0,
+        0.0,
+        1.05
+      ],
+      "rot": 0,
+      "note": "不可跳越栏杆"
+    },
+    {
+      "id": "R05_s02",
+      "kind": "wall",
+      "stationId": "R05",
+      "areaId": "R05",
+      "aabb": [
+        27.7,
+        28.3,
+        0.0,
+        0.45,
+        0.0,
+        3.0
+      ],
+      "rot": 0,
+      "note": "窗墙（左垛）"
+    },
+    {
+      "id": "R05_s03",
+      "kind": "wall",
+      "stationId": "R05",
+      "areaId": "R05",
+      "aabb": [
+        27.7,
+        28.3,
+        1.95,
+        2.5,
+        0.0,
+        3.0
+      ],
+      "rot": 0,
+      "note": "窗墙（右垛）"
+    },
+    {
+      "id": "R05_s04",
+      "kind": "wall",
+      "stationId": "R05",
+      "areaId": "R05",
+      "aabb": [
+        27.7,
+        28.3,
+        0.45,
+        1.95,
+        0.0,
+        1.05
+      ],
+      "rot": 0,
+      "note": "窗台"
+    },
+    {
+      "id": "R05_s05",
+      "kind": "wall",
+      "stationId": "R05",
+      "areaId": "R05",
+      "aabb": [
+        27.7,
+        28.3,
+        0.45,
+        1.95,
+        2.55,
+        3.0
+      ],
+      "rot": 0,
+      "note": "窗楣"
+    },
+    {
+      "id": "R06_s01",
+      "kind": "platform",
+      "stationId": "R06",
+      "areaId": "R06",
+      "aabb": [
+        56.0,
+        62.0,
+        -2.5,
+        2.5,
+        0.0,
+        1.05
+      ],
+      "rot": 0,
+      "note": "不可跳上台阶（上限 ×1.3）"
+    },
+    {
+      "id": "R07_s01",
+      "kind": "ramp",
+      "stationId": "R07",
+      "areaId": "R07",
+      "aabb": [
+        82.0,
+        83.24,
+        -2.5,
+        2.5,
+        0.0,
+        2.0
+      ],
+      "rot": 0,
+      "note": "上坡 58°（升 2.0 m / 水平 1.24 m）"
+    },
+    {
+      "id": "R07_s02",
+      "kind": "floor",
+      "stationId": "R07",
+      "areaId": "R07",
+      "aabb": [
+        83.24,
+        84.74,
+        -2.5,
+        2.5,
+        0.0,
+        2.0
+      ],
+      "rot": 0,
+      "note": "坡顶平台"
+    },
+    {
+      "id": "R07_s03",
+      "kind": "ramp",
+      "stationId": "R07",
+      "areaId": "R07",
+      "aabb": [
+        84.74,
+        85.98,
+        -2.5,
+        2.5,
+        0.0,
+        2.0
+      ],
+      "rot": 180,
+      "note": "下坡（rot=180，回到 z=0）"
+    },
+    {
+      "id": "R08_s01",
+      "kind": "floor",
+      "stationId": "R08",
+      "areaId": "R08",
+      "aabb": [
+        98.0,
+        104.367,
+        -6.0,
+        6.0,
+        -2.4,
+        -2.0
+      ],
+      "rot": 0,
+      "note": "坑底（掉下去可走回）"
+    },
+    {
+      "id": "R08_s02",
+      "kind": "ramp",
+      "stationId": "R08",
+      "areaId": "R08",
+      "aabb": [
+        98.5,
+        104.367,
+        3.0,
+        5.0,
+        -2.0,
+        0.0
+      ],
+      "rot": 0,
+      "note": "坑内回程坡"
+    },
+    {
+      "id": "R09_s01",
+      "kind": "wall",
+      "stationId": "R09",
+      "areaId": "R09",
+      "aabb": [
+        108.7,
+        109.0,
+        -3.0,
+        -0.52,
+        0.0,
+        4.82
+      ],
+      "rot": 0,
+      "note": "门侧墙（西，左）"
+    },
+    {
+      "id": "R09_s02",
+      "kind": "wall",
+      "stationId": "R09",
+      "areaId": "R09",
+      "aabb": [
+        108.7,
+        109.0,
+        0.52,
+        3.0,
+        0.0,
+        4.82
+      ],
+      "rot": 0,
+      "note": "门侧墙（西，右）"
+    },
+    {
+      "id": "R09_s03",
+      "kind": "wall",
+      "stationId": "R09",
+      "areaId": "R09",
+      "aabb": [
+        108.7,
+        109.0,
+        -0.52,
+        0.52,
+        2.02,
+        4.82
+      ],
+      "rot": 0,
+      "note": "门楣（西）"
+    },
+    {
+      "id": "R09_s04",
+      "kind": "wall",
+      "stationId": "R09",
+      "areaId": "R09",
+      "aabb": [
+        115.0,
+        115.3,
+        -3.0,
+        3.0,
+        0.0,
+        4.82
+      ],
+      "rot": 0,
+      "note": "东墙"
+    },
+    {
+      "id": "R09_s05",
+      "kind": "wall",
+      "stationId": "R09",
+      "areaId": "R09",
+      "aabb": [
+        108.7,
+        115.3,
+        3.0,
+        3.3,
+        0.0,
+        4.82
+      ],
+      "rot": 0,
+      "note": "北墙"
+    },
+    {
+      "id": "R09_s06",
+      "kind": "wall",
+      "stationId": "R09",
+      "areaId": "R09",
+      "aabb": [
+        108.7,
+        115.3,
+        -3.3,
+        -3.0,
+        0.0,
+        4.82
+      ],
+      "rot": 0,
+      "note": "南墙"
+    },
+    {
+      "id": "R09_s07",
+      "kind": "platform",
+      "stationId": "R09",
+      "areaId": "R09",
+      "aabb": [
+        109.0,
+        115.0,
+        -3.0,
+        3.0,
+        4.32,
+        4.82
+      ],
+      "rot": 0,
+      "note": "天花板（净高 432 cm = 1.5 × 基准 288）"
+    },
+    {
+      "id": "R10_s01",
+      "kind": "platform",
+      "stationId": "R10",
+      "areaId": "R10",
+      "aabb": [
+        126.0,
+        132.0,
+        -2.5,
+        2.5,
+        0.0,
+        0.45
+      ],
+      "rot": 0,
+      "note": "无障碍落差（maxStep，走上去不跳）"
+    }
+  ],
+  "labels": [
+    {
+      "id": "R00_t01",
+      "stationId": "R00",
+      "text": "3C 标尺\n10 站\n从起点沿路跑，逐站验证",
+      "lines": [
+        "3C 标尺",
+        "10 站",
+        "从起点沿路跑，逐站验证"
+      ],
+      "x": -8.0,
+      "y": -4.3,
+      "z": 0.06,
+      "size": 52.0,
+      "pitch": 90.0,
+      "yaw": 180.0,
+      "roll": 0.0
+    },
+    {
+      "id": "R01_t01",
+      "stationId": "R01",
+      "text": "01 门\n净宽 104 / 净高 202 cm\n可通行（最小门洞）",
+      "lines": [
+        "01 门",
+        "净宽 104 / 净高 202 cm",
+        "可通行（最小门洞）"
+      ],
+      "x": 0.0,
+      "y": -4.3,
+      "z": 0.06,
+      "size": 44.0,
+      "pitch": 90.0,
+      "yaw": 180.0,
+      "roll": 0.0
+    },
+    {
+      "id": "R02_t01",
+      "stationId": "R02",
+      "text": "02 可跳跃栏杆\n高度 80 cm（3C 上限）\n可跳越（上限）",
+      "lines": [
+        "02 可跳跃栏杆",
+        "高度 80 cm（3C 上限）",
+        "可跳越（上限）"
+      ],
+      "x": 14.0,
+      "y": -4.3,
+      "z": 0.06,
+      "size": 44.0,
+      "pitch": 90.0,
+      "yaw": 180.0,
+      "roll": 0.0
+    },
+    {
+      "id": "R03_t01",
+      "stationId": "R03",
+      "text": "04 可跳上台阶\n高度 80 cm（3C 上限）\n可跳上（上限）",
+      "lines": [
+        "04 可跳上台阶",
+        "高度 80 cm（3C 上限）",
+        "可跳上（上限）"
+      ],
+      "x": 42.0,
+      "y": -4.3,
+      "z": 0.06,
+      "size": 44.0,
+      "pitch": 90.0,
+      "yaw": 180.0,
+      "roll": 0.0
+    },
+    {
+      "id": "R04_t01",
+      "stationId": "R04",
+      "text": "06 可上坡度\n44°  升 2.0 m / 水平 2.08 m\n可上（maxSlopeDeg）",
+      "lines": [
+        "06 可上坡度",
+        "44°  升 2.0 m / 水平 2.08 m",
+        "可上（maxSlopeDeg）"
+      ],
+      "x": 70.0,
+      "y": -4.3,
+      "z": 0.06,
+      "size": 44.0,
+      "pitch": 90.0,
+      "yaw": 180.0,
+      "roll": 0.0
+    },
+    {
+      "id": "R05_t01",
+      "stationId": "R05",
+      "text": "03 不可跳跃栏杆/窗口\n栏杆 105 / 窗台 105 cm\n不可跳越（上限 ×1.3）",
+      "lines": [
+        "03 不可跳跃栏杆/窗口",
+        "栏杆 105 / 窗台 105 cm",
+        "不可跳越（上限 ×1.3）"
+      ],
+      "x": 28.0,
+      "y": -4.3,
+      "z": 0.06,
+      "size": 44.0,
+      "pitch": 90.0,
+      "yaw": 180.0,
+      "roll": 0.0
+    },
+    {
+      "id": "R06_t01",
+      "stationId": "R06",
+      "text": "05 不可跳上台阶\n高度 105 cm（上限 ×1.3）\n不可跳上（上限 ×1.3）",
+      "lines": [
+        "05 不可跳上台阶",
+        "高度 105 cm（上限 ×1.3）",
+        "不可跳上（上限 ×1.3）"
+      ],
+      "x": 56.0,
+      "y": -4.3,
+      "z": 0.06,
+      "size": 44.0,
+      "pitch": 90.0,
+      "yaw": 180.0,
+      "roll": 0.0
+    },
+    {
+      "id": "R07_t01",
+      "stationId": "R07",
+      "text": "07 不可上坡度\n58°  升 2.0 m / 水平 1.24 m\n不可上（上限 ×1.3）",
+      "lines": [
+        "07 不可上坡度",
+        "58°  升 2.0 m / 水平 1.24 m",
+        "不可上（上限 ×1.3）"
+      ],
+      "x": 84.0,
+      "y": -4.3,
+      "z": 0.06,
+      "size": 44.0,
+      "pitch": 90.0,
+      "yaw": 180.0,
+      "roll": 0.0
+    },
+    {
+      "id": "R08_t01",
+      "stationId": "R08",
+      "text": "08 最长可跳跃距离\n637 cm（0.71 s × 900 cm/s）\n理论极限（0.7 安全跨距 446 cm）",
+      "lines": [
+        "08 最长可跳跃距离",
+        "637 cm（0.71 s × 900 cm/s）",
+        "理论极限（0.7 安全跨距 446 cm）"
+      ],
+      "x": 95.5,
+      "y": -4.3,
+      "z": 0.06,
+      "size": 44.0,
+      "pitch": 90.0,
+      "yaw": 180.0,
+      "roll": 0.0
+    },
+    {
+      "id": "R09_t01",
+      "stationId": "R09",
+      "text": "09 室内天花板\n净高 432 cm（基准 288 × 1.5）\n最小室内净高",
+      "lines": [
+        "09 室内天花板",
+        "净高 432 cm（基准 288 × 1.5）",
+        "最小室内净高"
+      ],
+      "x": 112.0,
+      "y": -4.3,
+      "z": 0.06,
+      "size": 44.0,
+      "pitch": 90.0,
+      "yaw": 180.0,
+      "roll": 0.0
+    },
+    {
+      "id": "R10_t01",
+      "stationId": "R10",
+      "text": "10 无障碍落差\n落差 45 cm（maxStep）\n可走上（不用跳）",
+      "lines": [
+        "10 无障碍落差",
+        "落差 45 cm（maxStep）",
+        "可走上（不用跳）"
+      ],
+      "x": 126.0,
+      "y": -4.3,
+      "z": 0.06,
+      "size": 44.0,
+      "pitch": 90.0,
+      "yaw": 180.0,
+      "roll": 0.0
+    }
+  ],
+  "checks": [],
+  "notes": [
+    "几何单位米，数值单位厘米；AABB 与 level.json 的 birdseye.shapes 同构。",
+    "「可」= 3C 上限，「不可」= 可 × 1.3：作为后续白盒的设计标准。",
+    "地面文字是 TextRenderActor，平铺（pitch 90），真机回读确认朝向。"
+  ]
+}

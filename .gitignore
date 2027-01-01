@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node
+node_modules/
+
+# 临时与本地数据
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+versions/_*
+tests/fixtures/L01_白盒报告.*
+tests/fixtures/L01_几何校验报告.*
+tests/fixtures/terrain/terrain.json
+
+# UE 工程（如果有人在仓库旁放工程）
+*.uprojectdirs
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+
+# 工作台产物 / 缓存（源码仓库不放成品）
+workbench/src/renderer/bundle.js
+workbench/preview/
+workbench/runtime/
+workbench/build/
+workbench/dist/
+workbench/dist-next/
+workbench/dist-old/
+workbench/node_modules/

@@ -1,0 +1,12 @@
+# 路灯 — 光源批0 样品（Sculta-Pipe 源文件）
+# 摆放基准：底面中心在原点；+X 为正面，+Z 向上；单位米。
+# 总高 4.0 m；顶部横臂朝 +X 伸出，灯体悬在 3.2–3.6 m，灯体直径约 0.5 m。
+base = cyl(0.16, 0.25, at=(-0.30, 0, 0.125)) | mat("lamp_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+pole = cyl(0.055, 3.61, at=(-0.30, 0, 2.055)) | mat("lamp_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+finial = sphere(0.07, at=(-0.30, 0, 3.93)) | mat("lamp_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+arm = box(0.55, 0.055, 0.055, at=(-0.025, 0, 3.80)) | mat("lamp_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+hanger = cyl(0.02, 0.18, at=(0.21, 0, 3.70)) | mat("lamp_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+lantern_bottom = cyl(0.25, 0.05, at=(0.21, 0, 3.225)) | mat("lamp_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+lantern_glow = cyl(0.20, 0.27, at=(0.21, 0, 3.385)) | mat("lamp_glow", color=(1.0, 0.84, 0.48), emissive=(1.0, 0.72, 0.28), roughness=0.3)
+lantern_top = cone(0.25, 0.09, 0.08, at=(0.21, 0, 3.56)) | mat("lamp_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+model = union([base, pole, finial, arm, hanger, lantern_bottom, lantern_glow, lantern_top])

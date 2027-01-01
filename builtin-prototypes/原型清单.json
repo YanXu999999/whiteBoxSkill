@@ -1,0 +1,487 @@
+{
+  "schema": "level-whitebox-prototype-library/1",
+  "entries": [
+    {
+      "id": "mech.door01",
+      "version": 1,
+      "name": "机关_门01",
+      "kind": "basic",
+      "status": "approved",
+      "step": 6,
+      "note": "2026-12-20 用户点名先做的新通用可交互门；母版原型草稿（第 1 步登记）。",
+      "doc": "机关_门01_说明.md",
+      "testLevel": "原型测试_机关_门01",
+      "dependencies": [],
+      "params": [],
+      "measurements": [
+        {
+          "name": "引擎回读",
+          "value": "6/6 扇门的蓝图类、初始状态、6 个数值参数与投放一致"
+        },
+        {
+          "name": "门扇尺寸",
+          "value": "190 × 8 × 300 cm"
+        },
+        {
+          "name": "门框外包",
+          "value": "202 × 20 × 310 cm"
+        }
+      ],
+      "parts": [
+        {
+          "id": "frame",
+          "name": "门框",
+          "role": "固定"
+        },
+        {
+          "id": "door",
+          "name": "门扇",
+          "role": "开合转动"
+        }
+      ],
+      "model": {
+        "glb": "机关_门01_模型.glb"
+      },
+      "actorClass": "/Game/Whitebox/PrototypeLibrary/机关_门01.机关_门01_C",
+      "states": [
+        {
+          "value": "closed",
+          "label": "关"
+        },
+        {
+          "value": "open",
+          "label": "开"
+        }
+      ],
+      "defaultState": "closed",
+      "paramSpecs": [
+        {
+          "key": "doorWidth",
+          "name": "门洞净宽",
+          "unit": "cm",
+          "default": 190,
+          "min": 60,
+          "max": 600
+        },
+        {
+          "key": "doorHeight",
+          "name": "门扇净高",
+          "unit": "cm",
+          "default": 300,
+          "min": 150,
+          "max": 600
+        },
+        {
+          "key": "doorThickness",
+          "name": "门扇厚度",
+          "unit": "cm",
+          "default": 8,
+          "min": 2,
+          "max": 60
+        },
+        {
+          "key": "openAngle",
+          "name": "开门角度",
+          "unit": "度",
+          "default": 100,
+          "min": 30,
+          "max": 180
+        },
+        {
+          "key": "openTime",
+          "name": "开关耗时",
+          "unit": "s",
+          "default": 0.6,
+          "min": 0.05,
+          "max": 5
+        },
+        {
+          "key": "interactRadius",
+          "name": "交互半径",
+          "unit": "cm",
+          "default": 250,
+          "min": 50,
+          "max": 500
+        }
+      ]
+    },
+    {
+      "id": "mech.movingplatform01",
+      "version": 1,
+      "name": "机关_移动平台01",
+      "kind": "basic",
+      "status": "approved",
+      "step": 6,
+      "note": "2026-12-20 方案获用户通过；外形已出；C++、蓝图、专用测试关已做，PIE 自动自检通过。候选待用户亲手验收。旧 WBMovingPlatform 来源。",
+      "doc": "机关_移动平台01_说明.md",
+      "testLevel": "原型测试_机关_移动平台01",
+      "dependencies": [],
+      "params": [],
+      "measurements": [
+        {
+          "name": "外形模型（Sculta）",
+          "value": "外形模型：平台 300×300×30 cm，顶面箭头并入平台；Sculta WT=ok / NM=0"
+        },
+        {
+          "name": "PIE 自动自检",
+          "value": "平台A：开局先停1.5秒，单程读数1.99秒到400cm；终点停1.51秒；回程1.99秒；从起步到回起点5.49秒，加开局1.5秒≈7秒一周期"
+        },
+        {
+          "name": "乘客随行",
+          "value": "角色x随平台 161.7→400→0，z 稳定≈128.15 cm；不滑落"
+        },
+        {
+          "name": "初始/静态/回读",
+          "value": "平台B 开局 current_offset=400（初始 end）；静态0.8秒不动；参数与初始状态可回读"
+        }
+      ],
+      "parts": [
+        {
+          "id": "platform",
+          "name": "平台板",
+          "role": "往返移动、承载角色"
+        }
+      ],
+      "model": {
+        "glb": "机关_移动平台01_模型.glb"
+      },
+      "actorClass": "/Game/Whitebox/PrototypeLibrary/机关_移动平台01.机关_移动平台01_C",
+      "states": [
+        {
+          "value": "start",
+          "label": "在起点"
+        },
+        {
+          "value": "end",
+          "label": "在终点"
+        }
+      ],
+      "defaultState": "start",
+      "paramSpecs": [
+        {
+          "key": "platformSize",
+          "name": "平台边长",
+          "unit": "cm",
+          "default": 300,
+          "min": 100,
+          "max": 600,
+          "note": "正方形平台的边长"
+        },
+        {
+          "key": "travel",
+          "name": "单程行程",
+          "unit": "cm",
+          "default": 400,
+          "min": 50,
+          "max": 3000,
+          "note": "从起点到终点的距离，方向为摆放朝向的正前方"
+        },
+        {
+          "key": "speed",
+          "name": "移动速度",
+          "unit": "cm/s",
+          "default": 200,
+          "min": 50,
+          "max": 600
+        },
+        {
+          "key": "stopTime",
+          "name": "两端停时",
+          "unit": "s",
+          "default": 1.5,
+          "min": 0,
+          "max": 10,
+          "note": "到两端各停多久；开局也先停这么久"
+        }
+      ]
+    },
+    {
+      "id": "mech.stepelevator01",
+      "version": 1,
+      "name": "机关_踏步电梯01",
+      "kind": "basic",
+      "status": "approved",
+      "step": 6,
+      "note": "2026-12-20 方案获用户通过；画面/外形已出；C++、蓝图、专用测试关已做，PIE 自动自检通过。候选待用户亲手验收。旧 WBStepElevator 来源。",
+      "doc": "机关_踏步电梯01_说明.md",
+      "testLevel": "原型测试_机关_踏步电梯01",
+      "dependencies": [],
+      "params": [],
+      "measurements": [
+        {
+          "name": "外形模型（Sculta）",
+          "value": "外形模型：平台 300×300×30 cm + 正中踏板 100×100×10 cm（含压边最高 40.4 cm），Sculta WT=ok / NM=0"
+        },
+        {
+          "name": "PIE 自动自检",
+          "value": "踩踏真实重叠触发：底层0→顶层400→回底0；上行约1.90秒（首次检测到在动起算，略晚起步；行程/速度=2.0秒）、下行2.00秒；角色随行 z≈136→538→138"
+        },
+        {
+          "name": "失败提示",
+          "value": "「电梯运行中，请稍候」「电梯冷却中，请稍候」屏幕正中可见约1秒；提示时不反向不重启；到站冷却3.0秒；冷却后离开踏板再踩可下行"
+        },
+        {
+          "name": "初始/静态/回读",
+          "value": "初始顶层实例 current_lift=400，踩踏2.00秒降到0；静态0.7秒不动；参数与初始状态可回读"
+        }
+      ],
+      "parts": [
+        {
+          "id": "platform",
+          "name": "平台板",
+          "role": "升降、承载角色"
+        },
+        {
+          "id": "pad",
+          "name": "踏板",
+          "role": "踩踏触发"
+        }
+      ],
+      "model": {
+        "glb": "机关_踏步电梯01_模型.glb"
+      },
+      "actorClass": "/Game/Whitebox/PrototypeLibrary/机关_踏步电梯01.机关_踏步电梯01_C",
+      "states": [
+        {
+          "value": "bottom",
+          "label": "在底层"
+        },
+        {
+          "value": "top",
+          "label": "在顶层"
+        }
+      ],
+      "defaultState": "bottom",
+      "paramSpecs": [
+        {
+          "key": "platformSize",
+          "name": "平台边长",
+          "unit": "cm",
+          "default": 300,
+          "min": 100,
+          "max": 600,
+          "note": "正方形平台的边长"
+        },
+        {
+          "key": "padSize",
+          "name": "踏板边长",
+          "unit": "cm",
+          "default": 100,
+          "min": 50,
+          "max": 300,
+          "note": "平台正中方形踏板的边长，不应大于平台边长"
+        },
+        {
+          "key": "travelZ",
+          "name": "单程升降高度",
+          "unit": "cm",
+          "default": 400,
+          "min": 50,
+          "max": 2000,
+          "note": "从底层到顶层的竖直距离"
+        },
+        {
+          "key": "speed",
+          "name": "升降速度",
+          "unit": "cm/s",
+          "default": 200,
+          "min": 50,
+          "max": 600
+        },
+        {
+          "key": "stopCooldown",
+          "name": "到站停用时间",
+          "unit": "s",
+          "default": 3,
+          "min": 0,
+          "max": 10,
+          "note": "到站后多久内再踩无效"
+        }
+      ]
+    },
+    {
+      "id": "mech.climb01",
+      "version": 1,
+      "name": "机关_攀爬01",
+      "kind": "basic",
+      "status": "approved",
+      "step": 6,
+      "note": "2026-12-20 方案获用户通过；外形已出；C++、蓝图、专用测试关已做，PIE 自动自检通过。候选待用户亲手验收。旧 WBClimbLadder 来源。",
+      "doc": "机关_攀爬01_说明.md",
+      "testLevel": "原型测试_机关_攀爬01",
+      "dependencies": [],
+      "params": [],
+      "measurements": [
+        {
+          "name": "外形模型（Sculta）",
+          "value": "外形模型：80×8×400 cm，10 根横档，WT=ok / NM=0"
+        },
+        {
+          "name": "PIE 自动自检（W/S 等价合成输入）",
+          "value": "进梯口→爬：中途高度160.84cm；松手0.45秒漂移0.0cm；到顶高度400、bIsAtTop=true、落点(0,150,498)；下行约2.68秒回0、落点(0,60,98.4)"
+        },
+        {
+          "name": "失败提示",
+          "value": "到顶后按上方向：居中「已经到梯顶了」可见约1秒，不重新上梯；底部按下方向：居中「已经到梯底了」可见约1秒、人不动"
+        },
+        {
+          "name": "静态/回读",
+          "value": "静态摆放时合成输入不动（高度0、未攀爬）；参数与初始状态可回读"
+        }
+      ],
+      "parts": [
+        {
+          "id": "ladder",
+          "name": "梯身",
+          "role": "攀爬本体"
+        }
+      ],
+      "model": {
+        "glb": "机关_攀爬01_模型.glb"
+      },
+      "actorClass": "/Game/Whitebox/PrototypeLibrary/机关_攀爬01.机关_攀爬01_C",
+      "states": [
+        {
+          "value": "ready",
+          "label": "可使用"
+        }
+      ],
+      "defaultState": "ready",
+      "paramSpecs": [
+        {
+          "key": "ladderHeight",
+          "name": "梯子高度",
+          "unit": "cm",
+          "default": 400,
+          "min": 100,
+          "max": 2000
+        },
+        {
+          "key": "ladderWidth",
+          "name": "梯子宽度",
+          "unit": "cm",
+          "default": 80,
+          "min": 40,
+          "max": 200
+        },
+        {
+          "key": "climbSpeed",
+          "name": "攀爬速度",
+          "unit": "cm/s",
+          "default": 150,
+          "min": 50,
+          "max": 400
+        },
+        {
+          "key": "topExitOffset",
+          "name": "到顶前移距离",
+          "unit": "cm",
+          "default": 90,
+          "min": 0,
+          "max": 200,
+          "note": "到顶后向前迈出、落到上层平台的距离"
+        }
+      ]
+    },
+    {
+      "id": "mech.teleport01",
+      "version": 1,
+      "name": "机关_传送点01",
+      "kind": "basic",
+      "status": "approved",
+      "step": 6,
+      "note": "2026-12-20 方案获通过，自动自检通过；验收反馈已修：传送途中离开激活区域→中断并居中提示；复测通过，重新提交候选待用户亲手验收。",
+      "doc": "机关_传送点01_说明.md",
+      "testLevel": "原型测试_机关_传送点01",
+      "dependencies": [],
+      "params": [],
+      "measurements": [
+        {
+          "name": "外形模型（Sculta）",
+          "value": "外形模型：台面 120×120×10 cm，顶面方向箭头一体；Sculta WT=ok / NM=0"
+        },
+        {
+          "name": "PIE 自动自检（按 F 等价入口）",
+          "value": "A：按下后约0.57秒传送到(600,0,98)，计数0→1，屏幕「已传送」；第二次成功计数2"
+        },
+        {
+          "name": "失败提示",
+          "value": "途中再按 → 居中「传送中，请稍候」可见，仍在传送、计数仍1；B 落点被挡 → 居中「传送落点被占用」可见，计数0且人还在原台面"
+        },
+        {
+          "name": "改参数/初始/静态/回读",
+          "value": "C（右方4米、耗时2秒、激活半径200）：2秒后落到(0,1100,98)；静态按 F 不传送计数0；参数与初始状态可回读"
+        },
+        {
+          "name": "验收反馈修订：离开区域中断",
+          "value": "C开始后0.4秒移出200cm半径：isTeleporting=false、TeleportCount仍0、居中「已离开传送区域，传送中断」可见；再等2.4秒无迟到传送、位置仍在(0,1000,98.15)；回台按F 2.00秒到(0,1100,98)、count=1、消息「已传送」。原A/B/C/途中再按/静态回归0 errors。"
+        }
+      ],
+      "parts": [
+        {
+          "id": "pad",
+          "name": "传送台面",
+          "role": "站人、显示落点方向"
+        }
+      ],
+      "model": {
+        "glb": "机关_传送点01_模型.glb"
+      },
+      "actorClass": "/Game/Whitebox/PrototypeLibrary/机关_传送点01.机关_传送点01_C",
+      "states": [
+        {
+          "value": "ready",
+          "label": "可使用"
+        }
+      ],
+      "defaultState": "ready",
+      "paramSpecs": [
+        {
+          "key": "activateRadius",
+          "name": "激活半径",
+          "unit": "cm",
+          "default": 150,
+          "min": 50,
+          "max": 400,
+          "note": "离传送台中心这个距离内可出现提示并按 F"
+        },
+        {
+          "key": "travelTime",
+          "name": "传送耗时",
+          "unit": "s",
+          "default": 0.5,
+          "min": 0,
+          "max": 5,
+          "note": "按 F 后多久落到目标点；0 为立即"
+        },
+        {
+          "key": "targetX",
+          "name": "落点前后偏移",
+          "unit": "cm",
+          "default": 600,
+          "min": -5000,
+          "max": 5000,
+          "note": "相对台面的落点（脚底位置），沿摆放朝向正前方为正"
+        },
+        {
+          "key": "targetY",
+          "name": "落点左右偏移",
+          "unit": "cm",
+          "default": 0,
+          "min": -5000,
+          "max": 5000,
+          "note": "沿摆放朝向的右方为正"
+        },
+        {
+          "key": "targetZ",
+          "name": "落点高度偏移",
+          "unit": "cm",
+          "default": 0,
+          "min": -2000,
+          "max": 2000,
+          "note": "落点相对台面的高度"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "schema": "level-whitebox-model-library/1",
+  "version": 1,
+  "note": "内置机关模型库（只读）。条目只有已入册的模型；文件路径相对 model-library/。",
+  "entries": [
+    {
+      "id": "builtin.light.street_lamp_a",
+      "rev": 1,
+      "name": "路灯",
+      "mechanismType": "light",
+      "tags": [
+        "照明",
+        "路灯",
+        "立柱"
+      ],
+      "summary": "立柱吊灯路灯，暖黄光 60 cd / 8 m；落地、挡路。",
+      "origin": "builtin",
+      "files": {
+        "glb": "builtin/builtin.light.street_lamp_a/model.glb",
+        "top": "builtin/builtin.light.street_lamp_a/top.json",
+        "thumb": "builtin/builtin.light.street_lamp_a/preview.png",
+        "source": "builtin/builtin.light.street_lamp_a/model.sculta"
+      },
+      "size": [
+        0.92,
+        0.5,
+        4.0
+      ],
+      "bbox": [
+        -0.46,
+        -0.25,
+        0.46,
+        0.25
+      ],
+      "height": [
+        0.0,
+        4.0
+      ],
+      "sha256": {
+        "glb": "e255d04d4eb009fc70a2b09874f1bad01c7e583827ab9c2521b2bd53b00bf22b",
+        "top": "e7b5c079ef8466693b485c7319124bbd59cfb3c1f937f422e9486222da93ed90",
+        "thumb": "248ff8b923db3d6d0ff396d3271d2e9245bf1090bd0cf6ddcbac73b91fde50d2",
+        "source": "519b14a5b13123e5438ff1a44bdaa09084061baa8824a9675f18e09e8ee20655"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "builtin.light.bollard_a",
+      "rev": 1,
+      "name": "矮柱灯",
+      "mechanismType": "light",
+      "tags": [
+        "照明",
+        "矮柱灯",
+        "墩子"
+      ],
+      "summary": "矮墩柱灯，暖黄光 7 cd / 4 m；落地、挡路。",
+      "origin": "builtin",
+      "files": {
+        "glb": "builtin/builtin.light.bollard_a/model.glb",
+        "top": "builtin/builtin.light.bollard_a/top.json",
+        "thumb": "builtin/builtin.light.bollard_a/preview.png",
+        "source": "builtin/builtin.light.bollard_a/model.sculta"
+      },
+      "size": [
+        0.5,
+        0.5,
+        1.13
+      ],
+      "bbox": [
+        -0.25,
+        -0.25,
+        0.25,
+        0.25
+      ],
+      "height": [
+        0.0,
+        1.13
+      ],
+      "sha256": {
+        "glb": "8d088d5bae9cd4a4853ae24d6c5aede2940ca98e1875f99ddaa6024e516ff03b",
+        "top": "7bef47a1c47facb67866a39d352ca512e07b4048a51f7b283f30b9c69fe18ac7",
+        "thumb": "88ea1b0de1831ea7acf68abb9f0fa8ea77da105b366c2cef0799629c60d6789f",
+        "source": "55b6f61b223bb9460bf6560c3b8432f7d379685a1539132e2193de50887375ea"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "builtin.light.wall_lamp_a",
+      "rev": 1,
+      "name": "壁灯·灯",
+      "mechanismType": "light",
+      "tags": [
+        "照明",
+        "壁灯",
+        "灯"
+      ],
+      "summary": "贴墙壁灯（灯样式），暖黄光 6 cd / 5 m；不挡路、底面离地 2.4 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "builtin/builtin.light.wall_lamp_a/model.glb",
+        "top": "builtin/builtin.light.wall_lamp_a/top.json",
+        "thumb": "builtin/builtin.light.wall_lamp_a/preview.png",
+        "source": "builtin/builtin.light.wall_lamp_a/model.sculta"
+      },
+      "size": [
+        0.35,
+        0.38,
+        0.5
+      ],
+      "bbox": [
+        0.0,
+        -0.19,
+        0.35,
+        0.19
+      ],
+      "height": [
+        0.0,
+        0.5
+      ],
+      "sha256": {
+        "glb": "3991d1f90e5a7626ff22cd415d3027e7ba5963f62109cd05229d95d6510b3b28",
+        "top": "2de32f5f6a70ad842fefd3c885920a758913d7dced14ff66061e4dfa837c9f21",
+        "thumb": "ade2ed587a8c9d563ea4ea37e2ad9d77b576d985c46efa58874d70755a7cf809",
+        "source": "db4ac28b350965b20f171d84be0488fc6c5e561a6c8438b187dcd9f6e4d84405"
+      },
+      "anchor": "wall-bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "builtin.light.wall_torch_a",
+      "rev": 1,
+      "name": "壁灯·火把",
+      "mechanismType": "light",
+      "tags": [
+        "照明",
+        "壁灯",
+        "火把"
+      ],
+      "summary": "贴墙壁灯（火把样式），橙红光 6 cd / 5 m；不挡路、底面离地 2.2 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "builtin/builtin.light.wall_torch_a/model.glb",
+        "top": "builtin/builtin.light.wall_torch_a/top.json",
+        "thumb": "builtin/builtin.light.wall_torch_a/preview.png",
+        "source": "builtin/builtin.light.wall_torch_a/model.sculta"
+      },
+      "size": [
+        0.4612,
+        0.17,
+        0.7137
+      ],
+      "bbox": [
+        0.0,
+        -0.085,
+        0.4612,
+        0.085
+      ],
+      "height": [
+        0.0,
+        0.7137
+      ],
+      "sha256": {
+        "glb": "029a5ff34bfa792f519ac6ce7834930e1b8dedaefcb19c5a5adac231aa02c7d9",
+        "top": "b30113a06fa6c2828712b927b7d8f390f51356541e8d8d77c27e6d4815871c90",
+        "thumb": "6b5d715f0c6699e2ea718b310cc5c0079cc2724879e18db94e27051aba663932",
+        "source": "e54417a75288b7cec073901c3af6407059addaabbee7ba2d983a2f0699a8c86f"
+      },
+      "anchor": "wall-bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "builtin.light.campfire_a",
+      "rev": 1,
+      "name": "篝火",
+      "mechanismType": "light",
+      "tags": [
+        "照明",
+        "篝火",
+        "柴堆"
+      ],
+      "summary": "篝火柴堆，橙红光 8 cd / 7 m；落地、挡路。",
+      "origin": "builtin",
+      "files": {
+        "glb": "builtin/builtin.light.campfire_a/model.glb",
+        "top": "builtin/builtin.light.campfire_a/top.json",
+        "thumb": "builtin/builtin.light.campfire_a/preview.png",
+        "source": "builtin/builtin.light.campfire_a/model.sculta"
+      },
+      "size": [
+        1.0,
+        1.0,
+        0.6
+      ],
+      "bbox": [
+        -0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "height": [
+        0.0,
+        0.6
+      ],
+      "sha256": {
+        "glb": "1f88f4110a0cb317855a045c0374da6a143fcb10274652e4442d5cc472c21720",
+        "top": "17f670dd3e2fe56dceb85a027747c790416bc412e4fa159e4f9856c163d25f40",
+        "thumb": "763acfa94008b3218056aae32dbc21b292497eb1dbfb8d1892ae472a5c2e046f",
+        "source": "536972a3209e581e0aaaaf28039ae8a7bdb4aa28964140ce1cd2e9010c689a7d"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    }
+  ]
+}

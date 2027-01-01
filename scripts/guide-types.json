@@ -1,0 +1,24 @@
+{
+  "schema": "level-whitebox-guide-types/1",
+  "note": "关卡引导（体验层）词表：目的分类出厂七类 + 关联元素角色 + 有效性结论。工作台与校验器同一份。完成度沿用开发项检查四档（devcheck.js / validate_layout.py）。",
+  "defaultCategories": [
+    { "id": "wayfind", "name": "指路", "color": "#4da3ff" },
+    { "id": "telegraph", "name": "目标预告", "color": "#b98cff" },
+    { "id": "teach", "name": "教学", "color": "#35c9a3" },
+    { "id": "reward", "name": "奖励提示", "color": "#ffc84a" },
+    { "id": "hazard", "name": "危险预警", "color": "#ff6b6b" },
+    { "id": "branch", "name": "支路·回头提示", "color": "#f2995a" },
+    { "id": "mood", "name": "氛围叙事", "color": "#8fa8c8" }
+  ],
+  "roles": [
+    { "value": "attract", "label": "吸引注意" },
+    { "value": "goal", "label": "要去的目标" },
+    { "value": "landmark", "label": "路标参照" },
+    { "value": "distract", "label": "干扰" }
+  ],
+  "verdicts": [
+    { "value": "pending", "label": "待检查" },
+    { "value": "valid", "label": "有效" },
+    { "value": "invalid", "label": "无效" }
+  ]
+}

@@ -1,0 +1,1165 @@
+{
+  "schema": "level-whitebox/1",
+  "meta": {
+    "levelId": "L01",
+    "name": "断墙之后",
+    "version": 1,
+    "updatedAt": "2026-11-11T18:00:00+08:00",
+    "approvedAt": null,
+    "approvedBy": null,
+    "author": "",
+    "engine": "5.7",
+    "notes": "测试夹具：线性 4 区，含侧翼次要路线、巡逻/驻守、可达与不可达地标"
+  },
+  "metrics": {
+    "capsuleRadius": 42,
+    "capsuleHalfHeight": 96,
+    "walkSpeed": 600,
+    "runSpeed": 900,
+    "jumpZ": 420,
+    "gravity": -1960,
+    "maxStep": 45,
+    "maxSlopeDeg": 44,
+    "cameraArm": 300,
+    "cameraOffset": [
+      0,
+      0,
+      64
+    ]
+  },
+  "coordinates": {
+    "forward": "X",
+    "right": "Y",
+    "up": "Z",
+    "zDatum": "playerFeet",
+    "metersPerCell": 1,
+    "snapCm": 10,
+    "originNote": "关卡入口 X=0,Y=0；Z=0 为玩家脚底基准面"
+  },
+  "target": {
+    "minutesMin": 6,
+    "minutesMax": 9,
+    "difficulty": "normal",
+    "tier": "target",
+    "platform": "PC",
+    "fps": 60
+  },
+  "areas": [
+    {
+      "id": "A1",
+      "name": "入口庭院",
+      "kind": "teaching",
+      "aabb": [
+        0,
+        30,
+        -10,
+        10,
+        0,
+        8
+      ],
+      "terrain": "decor",
+      "note": "教学区：移动、跳跃、翻越",
+      "story": "石灯笼还亮着"
+    },
+    {
+      "id": "A2",
+      "name": "断墙战场",
+      "kind": "combat",
+      "aabb": [
+        30,
+        62,
+        -12,
+        12,
+        0,
+        10
+      ],
+      "terrain": "decor",
+      "note": "两块掩体与侧翼"
+    },
+    {
+      "id": "A3",
+      "name": "高台通路",
+      "kind": "explore",
+      "aabb": [
+        62,
+        84,
+        -8,
+        8,
+        0,
+        14
+      ],
+      "terrain": "decor",
+      "note": "坡道上高台，观察下一段"
+    },
+    {
+      "id": "A4",
+      "name": "出口桥",
+      "kind": "climax",
+      "aabb": [
+        84,
+        108,
+        -6,
+        6,
+        4,
+        16
+      ],
+      "terrain": "decor",
+      "note": "限时过桥"
+    }
+  ],
+  "flow": {
+    "layout": "layered",
+    "nodes": [
+      {
+        "id": "N0",
+        "label": "关卡开始",
+        "role": "start",
+        "areaId": "A1"
+      },
+      {
+        "id": "N1",
+        "label": "进入庭院",
+        "type": "teaching",
+        "areaId": "A1",
+        "seconds": 60,
+        "intensity": 1
+      },
+      {
+        "id": "N2",
+        "label": "跳台教学",
+        "type": "teaching",
+        "areaId": "A1",
+        "seconds": 45,
+        "intensity": 2
+      },
+      {
+        "id": "N3",
+        "label": "穿过门洞",
+        "type": "transition",
+        "areaId": "A1",
+        "seconds": 20,
+        "intensity": 1
+      },
+      {
+        "id": "N4",
+        "label": "断墙交火",
+        "type": "combat",
+        "areaId": "A2",
+        "seconds": 120,
+        "intensity": 5
+      },
+      {
+        "id": "N5",
+        "label": "侧翼清剿",
+        "type": "combat",
+        "areaId": "A2",
+        "seconds": 60,
+        "intensity": 4
+      },
+      {
+        "id": "N6",
+        "label": "上坡观察",
+        "type": "explore",
+        "areaId": "A3",
+        "seconds": 45,
+        "intensity": 2
+      },
+      {
+        "id": "N7",
+        "label": "桥头冲刺",
+        "type": "climax",
+        "areaId": "A4",
+        "seconds": 70,
+        "intensity": 5
+      },
+      {
+        "id": "N8",
+        "label": "离开",
+        "type": "transition",
+        "areaId": "A4",
+        "seconds": 20,
+        "intensity": 1
+      },
+      {
+        "id": "N90",
+        "label": "关卡结束",
+        "role": "end",
+        "areaId": "A4"
+      }
+    ],
+    "edges": [
+      {
+        "from": "N0",
+        "to": "N1",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N1",
+        "to": "N2",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N2",
+        "to": "N3",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N3",
+        "to": "N4",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N4",
+        "to": "N5",
+        "route": "secondary",
+        "direction": "one-way"
+      },
+      {
+        "from": "N5",
+        "to": "N6",
+        "route": "secondary",
+        "direction": "one-way"
+      },
+      {
+        "from": "N4",
+        "to": "N6",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N6",
+        "to": "N7",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N7",
+        "to": "N8",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N8",
+        "to": "N90",
+        "route": "main",
+        "direction": "one-way"
+      }
+    ]
+  },
+  "monsterDesigns": [
+    {
+      "name": "Grunt",
+      "tier": "normal",
+      "attackType": "melee"
+    },
+    {
+      "name": "盾兵 Elite",
+      "tier": "strong",
+      "attackType": "melee"
+    }
+  ],
+  "encounters": [
+    {
+      "id": "E1",
+      "name": "A2 双波中场",
+      "areaId": "A2",
+      "triggerBox": {
+        "center": [
+          44,
+          0,
+          0
+        ],
+        "size": [
+          6,
+          6,
+          3
+        ]
+      },
+      "waveCount": 2,
+      "note": ""
+    }
+  ],
+  "birdseye": {
+    "shapes": [
+      {
+        "id": "S1",
+        "areaId": "A1",
+        "kind": "floor",
+        "aabb": [
+          0,
+          30,
+          -10,
+          10,
+          0,
+          0.4
+        ],
+        "rot": 0,
+        "note": "庭院地面"
+      },
+      {
+        "id": "S2",
+        "areaId": "A1",
+        "kind": "wall",
+        "aabb": [
+          0,
+          30,
+          9,
+          10,
+          0,
+          4
+        ],
+        "rot": 0,
+        "note": "南墙"
+      },
+      {
+        "id": "S3",
+        "areaId": "A1",
+        "kind": "wall",
+        "aabb": [
+          0,
+          30,
+          -10,
+          -9,
+          0,
+          4
+        ],
+        "rot": 0,
+        "note": "北墙"
+      },
+      {
+        "id": "S4",
+        "areaId": "A1",
+        "kind": "wall",
+        "aabb": [
+          30,
+          30.6,
+          -10,
+          -2,
+          0,
+          6
+        ],
+        "rot": 0,
+        "note": "东墙左段"
+      },
+      {
+        "id": "S5",
+        "areaId": "A1",
+        "kind": "wall",
+        "aabb": [
+          30,
+          30.6,
+          2,
+          10,
+          0,
+          6
+        ],
+        "rot": 0,
+        "note": "东墙右段"
+      },
+      {
+        "id": "S6",
+        "areaId": "A1",
+        "kind": "doorway",
+        "aabb": [
+          30,
+          30.6,
+          -2,
+          2,
+          0,
+          6
+        ],
+        "rot": 0,
+        "note": "门洞 4 m"
+      },
+      {
+        "id": "S7",
+        "areaId": "A1",
+        "kind": "platform",
+        "aabb": [
+          12,
+          20,
+          -4,
+          4,
+          2,
+          2.4
+        ],
+        "rot": 0,
+        "note": "跳台"
+      },
+      {
+        "id": "S8",
+        "areaId": "A1",
+        "kind": "stair",
+        "aabb": [
+          8,
+          12,
+          -4,
+          4,
+          0,
+          2
+        ],
+        "rot": 0,
+        "note": "五级台阶（单级 40 cm）"
+      },
+      {
+        "id": "S9",
+        "areaId": "A1",
+        "kind": "prop",
+        "aabb": [
+          22,
+          24,
+          -1,
+          1,
+          0,
+          1
+        ],
+        "rot": 0,
+        "note": "石灯笼占位"
+      },
+      {
+        "id": "S10",
+        "areaId": "A2",
+        "kind": "floor",
+        "aabb": [
+          30,
+          62,
+          -12,
+          12,
+          0,
+          0.4
+        ],
+        "rot": 0,
+        "note": "战场地面"
+      },
+      {
+        "id": "S11",
+        "areaId": "A2",
+        "kind": "wall",
+        "aabb": [
+          30,
+          62,
+          11,
+          12,
+          0,
+          4
+        ],
+        "rot": 0,
+        "note": "南墙"
+      },
+      {
+        "id": "S12",
+        "areaId": "A2",
+        "kind": "wall",
+        "aabb": [
+          30,
+          62,
+          -12,
+          -11,
+          0,
+          4
+        ],
+        "rot": 0,
+        "note": "北墙"
+      },
+      {
+        "id": "S13",
+        "areaId": "A2",
+        "kind": "wall",
+        "aabb": [
+          40,
+          44,
+          3,
+          4,
+          0,
+          1.2
+        ],
+        "rot": 0,
+        "note": "低掩体 A"
+      },
+      {
+        "id": "S14",
+        "areaId": "A2",
+        "kind": "wall",
+        "aabb": [
+          48,
+          52,
+          -4,
+          -3,
+          0,
+          1.2
+        ],
+        "rot": 0,
+        "note": "低掩体 B"
+      },
+      {
+        "id": "S15",
+        "areaId": "A2",
+        "kind": "prop",
+        "aabb": [
+          54,
+          57,
+          -1,
+          1,
+          0,
+          2.5
+        ],
+        "rot": 0,
+        "note": "废弃哨塔占位"
+      },
+      {
+        "id": "S16",
+        "areaId": "A3",
+        "kind": "ramp",
+        "aabb": [
+          62,
+          72,
+          -4,
+          4,
+          0,
+          4
+        ],
+        "rot": 0,
+        "note": "上坡道"
+      },
+      {
+        "id": "S17",
+        "areaId": "A3",
+        "kind": "floor",
+        "aabb": [
+          72,
+          84,
+          -8,
+          8,
+          4,
+          4.4
+        ],
+        "rot": 0,
+        "note": "高台地面"
+      },
+      {
+        "id": "S18",
+        "areaId": "A3",
+        "kind": "wall",
+        "aabb": [
+          72,
+          84,
+          7,
+          8,
+          4,
+          8
+        ],
+        "rot": 0,
+        "note": "高台南墙"
+      },
+      {
+        "id": "S19",
+        "areaId": "A3",
+        "kind": "wall",
+        "aabb": [
+          72,
+          84,
+          -8,
+          -7,
+          4,
+          8
+        ],
+        "rot": 0,
+        "note": "高台北墙"
+      },
+      {
+        "id": "S20",
+        "areaId": "A4",
+        "kind": "bridge",
+        "aabb": [
+          84,
+          104,
+          -3,
+          3,
+          4,
+          4.4
+        ],
+        "rot": 0,
+        "note": "吊桥"
+      },
+      {
+        "id": "S21",
+        "areaId": "A4",
+        "kind": "railing",
+        "aabb": [
+          84,
+          104,
+          2.8,
+          3,
+          4,
+          5.4
+        ],
+        "rot": 0,
+        "note": "南栏杆"
+      },
+      {
+        "id": "S22",
+        "areaId": "A4",
+        "kind": "railing",
+        "aabb": [
+          84,
+          104,
+          -3,
+          -2.8,
+          4,
+          5.4
+        ],
+        "rot": 0,
+        "note": "北栏杆"
+      },
+      {
+        "id": "S23",
+        "areaId": "A4",
+        "kind": "floor",
+        "aabb": [
+          104,
+          108,
+          -6,
+          6,
+          4,
+          4.4
+        ],
+        "rot": 0,
+        "note": "对岸平台"
+      }
+    ],
+    "markers": [
+      {
+        "id": "M1",
+        "areaId": "A1",
+        "kind": "spawn",
+        "pos": [
+          2,
+          0,
+          0
+        ],
+        "ref": "出生点",
+        "note": "出生点"
+      },
+      {
+        "id": "M2",
+        "areaId": "A1",
+        "kind": "checkpoint",
+        "pos": [
+          28,
+          0,
+          0
+        ],
+        "ref": "CP-01",
+        "note": ""
+      },
+      {
+        "id": "M3",
+        "areaId": "A1",
+        "kind": "collect",
+        "pos": [
+          16,
+          -2,
+          2.4
+        ],
+        "ref": "C-01",
+        "note": "跳台上",
+        "tier": "important",
+        "count": 1
+      },
+      {
+        "id": "M5",
+        "areaId": "A2",
+        "kind": "encounter",
+        "encounterId": "E1",
+        "wave": 1,
+        "pos": [
+          44,
+          0,
+          0
+        ],
+        "ref": "Grunt",
+        "note": "第一波",
+        "tier": "normal",
+        "role": "patrol",
+        "count": 3,
+        "path": [
+          [
+            40,
+            -4
+          ],
+          [
+            46,
+            4
+          ],
+          [
+            52,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "M6",
+        "areaId": "A2",
+        "kind": "encounter",
+        "encounterId": "E1",
+        "wave": 2,
+        "pos": [
+          56,
+          0,
+          0
+        ],
+        "ref": "盾兵 Elite",
+        "note": "第二波",
+        "tier": "strong",
+        "role": "guard",
+        "count": 1
+      },
+      {
+        "id": "M7",
+        "areaId": "A2",
+        "kind": "checkpoint",
+        "pos": [
+          60,
+          0,
+          0
+        ],
+        "ref": "CP-02",
+        "note": ""
+      },
+      {
+        "id": "M10",
+        "areaId": "A3",
+        "kind": "checkpoint",
+        "pos": [
+          74,
+          0,
+          4
+        ],
+        "ref": "CP-03",
+        "note": ""
+      }
+    ]
+  },
+  "topology": {
+    "nodeLevel": "area",
+    "links": [
+      {
+        "id": "L1",
+        "from": "A1",
+        "to": "A2",
+        "direction": "two-way"
+      },
+      {
+        "id": "L2",
+        "from": "A2",
+        "to": "A3",
+        "direction": "two-way"
+      },
+      {
+        "id": "L3",
+        "from": "A3",
+        "to": "A4",
+        "direction": "two-way"
+      }
+    ],
+    "exits": [
+      {
+        "id": "X1",
+        "node": "A4",
+        "gate": "one-way"
+      }
+    ],
+    "start": "A1"
+  },
+    "routeNodes": [
+    {
+      "id": "N1",
+      "kind": "main",
+      "name": "主路 1",
+      "pos": [
+        15,
+        0
+      ],
+      "start": true,
+      "end": false,
+      "emotion": []
+    },
+    {
+      "id": "N2",
+      "kind": "main",
+      "name": "主路 2",
+      "pos": [
+        46,
+        0
+      ],
+      "start": false,
+      "end": false,
+      "emotion": [
+        {
+          "label": "紧张"
+        }
+      ]
+    },
+    {
+      "id": "N3",
+      "kind": "main",
+      "name": "主路 3",
+      "pos": [
+        73,
+        0
+      ],
+      "start": false,
+      "end": false,
+      "emotion": [
+        {
+          "label": "放松"
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "kind": "main",
+      "name": "主路 4",
+      "pos": [
+        96,
+        0
+      ],
+      "start": false,
+      "end": true,
+      "emotion": []
+    },
+    {
+      "id": "N5",
+      "kind": "secondary",
+      "name": "侧翼 1",
+      "pos": [
+        46,
+        -14
+      ],
+      "start": false,
+      "end": false,
+      "emotion": []
+    }
+  ],
+  "routeEdges": [
+    {
+      "id": "E1",
+      "a": "N1",
+      "b": "N2",
+      "oneWay": false
+    },
+    {
+      "id": "E2",
+      "a": "N2",
+      "b": "N3",
+      "oneWay": false
+    },
+    {
+      "id": "E3",
+      "a": "N3",
+      "b": "N4",
+      "oneWay": false
+    },
+    {
+      "id": "E4",
+      "a": "N2",
+      "b": "N5",
+      "oneWay": false
+    }
+  ],
+  "terrain": {
+    "regions": [
+      {
+        "id": "T1",
+        "areaId": "A1",
+        "height": 7,
+        "polygon": [
+          [
+            0,
+            12
+          ],
+          [
+            30,
+            12
+          ],
+          [
+            30,
+            28
+          ],
+          [
+            0,
+            28
+          ]
+        ],
+        "falloff": 6
+      },
+      {
+        "id": "T2",
+        "areaId": "A2",
+        "height": 9,
+        "polygon": [
+          [
+            32,
+            13
+          ],
+          [
+            60,
+            13
+          ],
+          [
+            60,
+            26
+          ],
+          [
+            32,
+            26
+          ]
+        ],
+        "falloff": 8
+      },
+      {
+        "id": "T3",
+        "areaId": "A3",
+        "height": 12,
+        "polygon": [
+          [
+            63,
+            -26
+          ],
+          [
+            83,
+            -26
+          ],
+          [
+            83,
+            -10
+          ],
+          [
+            63,
+            -10
+          ]
+        ],
+        "falloff": 10
+      }
+    ]
+  },
+  "resources": [
+    {
+      "cat": "scene_model",
+      "name": "庭院 kit",
+      "path": "/Game/Demo/Environment/Courtyard",
+      "state": "reuse",
+      "count": 1,
+      "unit": "kit",
+      "note": "覆盖 4 个区域"
+    },
+    {
+      "cat": "scene_model",
+      "name": "地标与可交互道具",
+      "path": "",
+      "state": "new",
+      "count": 5,
+      "unit": "个",
+      "note": "2 个地标 + 3 个可交互"
+    },
+    {
+      "cat": "scene_anim",
+      "name": "门与桥机关动画",
+      "path": "",
+      "state": "new",
+      "count": 2,
+      "unit": "条",
+      "note": "开门、断桥"
+    },
+    {
+      "cat": "scene_vfx",
+      "name": "氛围与战斗特效",
+      "path": "",
+      "state": "new",
+      "count": 3,
+      "unit": "系统",
+      "note": "尘土、火星、桥头风"
+    },
+    {
+      "cat": "hero_anim",
+      "name": "新增机制动画",
+      "path": "",
+      "state": "new",
+      "count": 6,
+      "unit": "条",
+      "note": "跳跃/翻越/冲刺各 2 条"
+    },
+    {
+      "cat": "hero_vfx",
+      "name": "主角动作特效",
+      "path": "",
+      "state": "new",
+      "count": 3,
+      "unit": "系统",
+      "note": "落尘、翻越、冲刺"
+    },
+    {
+      "cat": "monster_model",
+      "name": "Grunt",
+      "path": "/Game/Demo/Enemies/Grunt",
+      "state": "reuse",
+      "count": 1,
+      "unit": "种",
+      "note": ""
+    },
+    {
+      "cat": "monster_model",
+      "name": "盾兵",
+      "path": "",
+      "state": "new",
+      "count": 1,
+      "unit": "种",
+      "note": "第 2 敌种"
+    },
+    {
+      "cat": "monster_anim",
+      "name": "Grunt 动作集",
+      "path": "/Game/Demo/Enemies/Grunt/Anim",
+      "state": "modify",
+      "count": 8,
+      "unit": "条",
+      "note": "需补侧翼包抄"
+    },
+    {
+      "cat": "monster_vfx",
+      "name": "怪物攻击特效",
+      "path": "",
+      "state": "new",
+      "count": 2,
+      "unit": "系统",
+      "note": "每敌种 1 个"
+    },
+    {
+      "cat": "scene_audio",
+      "name": "BGM 段 + 环境 + 交互",
+      "path": "",
+      "state": "new",
+      "count": 9,
+      "unit": "事件",
+      "note": "3 段 BGM + 1 环境 + 5 交互"
+    },
+    {
+      "cat": "hero_audio",
+      "name": "主角音效",
+      "path": "",
+      "state": "new",
+      "count": 3,
+      "unit": "事件",
+      "note": "跳跃、落地、翻越"
+    },
+    {
+      "cat": "monster_audio",
+      "name": "怪物音效",
+      "path": "",
+      "state": "new",
+      "count": 6,
+      "unit": "事件",
+      "note": "每敌种 3 个"
+    },
+    {
+      "cat": "level_hours",
+      "name": "白盒与迭代",
+      "path": "",
+      "state": "new",
+      "count": 32,
+      "unit": "小时",
+      "note": "含 2 轮迭代"
+    }
+  ],
+  "budget": {
+    "contentDensity": {
+      "off": true
+    }
+  },
+  "legend": {
+    "floor": {
+      "color": [
+        0.871,
+        0.859,
+        0.827
+      ],
+      "label": "可走面"
+    },
+    "wall": {
+      "color": [
+        0.451,
+        0.49,
+        0.533
+      ],
+      "label": "墙体"
+    },
+    "doorway": {
+      "color": [
+        0.247,
+        0.561,
+        0.612
+      ],
+      "label": "门洞"
+    },
+    "window": {
+      "color": [
+        0.475,
+        0.659,
+        0.722
+      ],
+      "label": "窗"
+    },
+    "ramp": {
+      "color": [
+        0.824,
+        0.761,
+        0.647
+      ],
+      "label": "坡道"
+    },
+    "stair": {
+      "color": [
+        0.702,
+        0.639,
+        0.518
+      ],
+      "label": "楼梯"
+    },
+    "platform": {
+      "color": [
+        0.918,
+        0.906,
+        0.882
+      ],
+      "label": "平台"
+    },
+    "bridge": {
+      "color": [
+        0.776,
+        0.812,
+        0.847
+      ],
+      "label": "桥"
+    },
+    "railing": {
+      "color": [
+        0.353,
+        0.388,
+        0.427
+      ],
+      "label": "栏杆"
+    },
+    "prop": {
+      "color": [
+        0.286,
+        0.318,
+        0.353
+      ],
+      "label": "占位物"
+    }
+  }
+}

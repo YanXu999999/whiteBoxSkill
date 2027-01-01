@@ -1,0 +1,26 @@
+{
+  "configVersion": 1,
+  "projectDir": "D:/YourProject",
+  "engineRoot": "D:/Epic/UE_5.9",
+  "engineVersion": "5.9",
+  "levelJson": "BuildWhiteboxTool/L01_Level.json",
+  "levelPath": "/Game/Whitebox/L_WB_L01",
+  "blockoutRoot": "/BlockoutToolsPlugin/Blueprints",
+  "naming": {
+    "labelTemplate": "{area}_{kind}_{id}",
+    "folderTemplate": "WB/{area}/{kind}"
+  },
+  "tag": "LW_GEN",
+  "deleteBeforeGenerate": true,
+  "snapCm": 10,
+  "mechanismProject": "D:/YourMechanismProject",
+  "mechanismRoot": "/Game/Whitebox/Mechanisms",
+  "mcpUrl": "http://127.0.0.1:8000/mcp",
+  "rulerFont": "/Game/Font/MSYHBD_Font",
+  "rulerLevelPath": "/Game/Whitebox/标尺",
+  "rulerSpec": "BuildWhiteboxTool/标尺/标尺_Ruler.json",
+  "rulerFontMaterial": "",
+  "rulerTextMode": "texture",
+  "blockoutTextMode": "texture",
+  "blockoutTextManifest": "BuildWhiteboxTool/文字/manifest.json"
+}

@@ -1,0 +1,6 @@
+# 碎石·小 — 山体部件库（Sculta-Pipe 源文件）
+# 摆放基准：底面构造中心在原点；+X 为宽，+Y 为深，+Z 向上；单位米。
+# 轮廓族：碎石（scree）；底面 5 边，半宽 0.32 m / 半深 0.27 m；顶点抖动 0.28，奇偶削减 0，种子 229。
+# 改形状请改本文件，再重新导出 model.glb / top.json / preview.png，并更新清单里的校验值。
+def poly(w, d, n, s, rot, jit, fl, cx, cy) = [(cx + w*cos(2*pi*i/n+rot)*((1-jit)+jit*rand(i,s))*(1-fl*(i%2)), cy + d*sin(2*pi*i/n+rot)*((1-jit)+jit*rand(i,s+7))*(1-fl*(i%2))) for i in range(n)]
+model = loft([(0, poly(0.32, 0.27, 5, 229, 0, 0.28, 0, 0, 0)), (0.16, poly(0.25, 0.21, 5, 229, 0.3, 0.28, 0, 0, 0)), (0.33, poly(0.08, 0.08, 5, 229, 0.7, 0.28, 0, 0, 0))]) | bisect(normal=(0.086824, 0.492404, 0.866025), offset=0.285788) | flat() | mat("rock", color=(0.294, 0.318, 0.345), emissive=(0.022, 0.024, 0.027), roughness=0.9)

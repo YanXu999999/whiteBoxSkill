@@ -1,0 +1,14 @@
+# 壁灯 · 灯 — 光源批0 样品（Sculta-Pipe 源文件）
+# 摆放基准：贴墙侧的底部中心在原点；背面在 X=0、正面朝 +X；+Z 向上；单位米。
+# 约宽 0.38 × 深 0.35 × 高 0.50 m；灯罩为自发光材质 lamp_glow。
+backplate = box(0.04, 0.30, 0.50, at=(0.02, 0, 0.25)) | mat("wall_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+arm = box(0.20, 0.07, 0.05, at=(0.14, 0, 0.455)) | mat("wall_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+hanger = cyl(0.02, 0.05, at=(0.21, 0, 0.435)) | mat("wall_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+top_plate = box(0.28, 0.38, 0.04, at=(0.21, 0, 0.40)) | mat("wall_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+bottom_plate = box(0.28, 0.38, 0.04, at=(0.21, 0, 0.06)) | mat("wall_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+glass = box(0.22, 0.32, 0.30, at=(0.21, 0, 0.23)) | mat("lamp_glow", color=(1.0, 0.84, 0.48), emissive=(1.0, 0.72, 0.28), roughness=0.3)
+post_sw = box(0.035, 0.035, 0.30, at=(0.10, -0.16, 0.23)) | mat("wall_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+post_nw = box(0.035, 0.035, 0.30, at=(0.10, 0.16, 0.23)) | mat("wall_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+post_se = box(0.035, 0.035, 0.30, at=(0.32, -0.16, 0.23)) | mat("wall_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+post_ne = box(0.035, 0.035, 0.30, at=(0.32, 0.16, 0.23)) | mat("wall_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+model = union([backplate, arm, hanger, top_plate, bottom_plate, glass, post_sw, post_nw, post_se, post_ne])

@@ -1,0 +1,18 @@
+# 篝火 — 光源批0 样品（Sculta-Pipe 源文件）
+# 摆放基准：底面中心在原点；+X 为正面，+Z 向上；单位米。
+# 柴堆直径约 1.0 m、总高约 0.6 m；火焰为自发光材质 fire_glow。
+stone_e = sphere(0.065, at=(0.435, 0, 0.065)) | mat("fire_stone", color=(0.45, 0.43, 0.40), roughness=0.9)
+stone_ne = sphere(0.065, at=(0.3076, 0.3076, 0.065)) | mat("fire_stone", color=(0.45, 0.43, 0.40), roughness=0.9)
+stone_n = sphere(0.065, at=(0, 0.435, 0.065)) | mat("fire_stone", color=(0.45, 0.43, 0.40), roughness=0.9)
+stone_nw = sphere(0.065, at=(-0.3076, 0.3076, 0.065)) | mat("fire_stone", color=(0.45, 0.43, 0.40), roughness=0.9)
+stone_w = sphere(0.065, at=(-0.435, 0, 0.065)) | mat("fire_stone", color=(0.45, 0.43, 0.40), roughness=0.9)
+stone_sw = sphere(0.065, at=(-0.3076, -0.3076, 0.065)) | mat("fire_stone", color=(0.45, 0.43, 0.40), roughness=0.9)
+stone_s = sphere(0.065, at=(0, -0.435, 0.065)) | mat("fire_stone", color=(0.45, 0.43, 0.40), roughness=0.9)
+stone_se = sphere(0.065, at=(0.3076, -0.3076, 0.065)) | mat("fire_stone", color=(0.45, 0.43, 0.40), roughness=0.9)
+log_x = cyl(0.065, 0.88, axis=x, at=(0, 0, 0.10)) | mat("fire_wood", color=(0.34, 0.20, 0.10), roughness=0.85)
+log_y = cyl(0.065, 0.88, axis=y, at=(0, 0, 0.135)) | mat("fire_wood", color=(0.34, 0.20, 0.10), roughness=0.85)
+log_d1 = cyl(0.06, 0.86, axis=x, at=(0, 0, 0.17), rot=(0, 0, 35)) | mat("fire_wood", color=(0.34, 0.20, 0.10), roughness=0.85)
+log_d2 = cyl(0.06, 0.86, axis=x, at=(0, 0, 0.205), rot=(0, 0, -35)) | mat("fire_wood", color=(0.34, 0.20, 0.10), roughness=0.85)
+flame_main = cone(0.22, 0.02, 0.40, at=(0, 0, 0.40)) | mat("fire_glow", color=(1.0, 0.42, 0.12), emissive=(1.0, 0.30, 0.06), roughness=0.3)
+flame_side = cone(0.10, 0.01, 0.22, at=(0.14, 0.06, 0.31)) | mat("fire_glow", color=(1.0, 0.42, 0.12), emissive=(1.0, 0.30, 0.06), roughness=0.3)
+model = union([stone_e, stone_ne, stone_n, stone_nw, stone_w, stone_sw, stone_s, stone_se, log_x, log_y, log_d1, log_d2, flame_main, flame_side])

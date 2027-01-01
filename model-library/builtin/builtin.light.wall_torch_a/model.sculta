@@ -1,0 +1,10 @@
+# 壁灯 · 火把 — 光源批0 样品（Sculta-Pipe 源文件）
+# 摆放基准：贴墙侧的底部中心在原点；背面在 X=0、正面朝 +X；+Z 向上；单位米。
+# 火把长约 0.6 m，斜插在墙托上（自下而上 32° 朝 +X 倾）；火焰为自发光材质 fire_glow。
+backplate = box(0.04, 0.16, 0.35, at=(0.02, 0, 0.175)) | mat("torch_iron", color=(0.14, 0.13, 0.12), metallic=0.5, roughness=0.55)
+arm = box(0.13, 0.05, 0.05, at=(0.105, 0, 0.22)) | mat("torch_iron", color=(0.14, 0.13, 0.12), metallic=0.5, roughness=0.55)
+cup = cyl(0.055, 0.05, at=(0.136, 0, 0.205), rot=(0, 32, 0)) | mat("torch_iron", color=(0.14, 0.13, 0.12), metallic=0.5, roughness=0.55)
+shaft = cyl(0.032, 0.38, at=(0.2207, 0, 0.3411), rot=(0, 32, 0)) | mat("torch_wood", color=(0.36, 0.22, 0.10), roughness=0.85)
+head = cyl(0.052, 0.10, at=(0.3479, 0, 0.5446), rot=(0, 32, 0)) | mat("torch_iron", color=(0.14, 0.13, 0.12), metallic=0.5, roughness=0.55)
+flame = cone(0.085, 0.015, 0.14, at=(0.4114, 0, 0.6464), rot=(0, 32, 0)) | mat("fire_glow", color=(1.0, 0.42, 0.12), emissive=(1.0, 0.30, 0.06), roughness=0.3)
+model = union([backplate, arm, cup, shaft, head, flame])

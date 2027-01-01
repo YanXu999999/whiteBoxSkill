@@ -1,0 +1,565 @@
+{
+  "schema": "level-whitebox/1",
+  "meta": {
+    "levelId": "H01",
+    "name": "箱庭回环样例",
+    "version": 1,
+    "updatedAt": "2026-11-29T00:00:00+08:00",
+    "approvedAt": null,
+    "approvedBy": null,
+    "author": "",
+    "engine": "5.9",
+    "notes": "测试夹具：单 Hub 回环，radial 布局用；3 条特殊路线"
+  },
+  "metrics": {
+    "capsuleRadius": 42,
+    "capsuleHalfHeight": 96,
+    "walkSpeed": 600,
+    "runSpeed": 900,
+    "jumpZ": 420,
+    "gravity": -1960,
+    "apexHangTime": 0.2,
+    "maxStep": 45,
+    "maxSlopeDeg": 44,
+    "cameraArm": 300,
+    "cameraOffset": [
+      0,
+      0,
+      64
+    ]
+  },
+  "coordinates": {
+    "forward": "X",
+    "right": "Y",
+    "up": "Z",
+    "zDatum": "playerFeet",
+    "metersPerCell": 1,
+    "snapCm": 10,
+    "originNote": "入口 X=0,Y=0"
+  },
+  "target": {
+    "minutesMin": 5,
+    "minutesMax": 10,
+    "difficulty": "normal",
+    "tier": "target",
+    "platform": "PC"
+  },
+  "budget": {
+    "contentDensity": {
+      "off": true
+    }
+  },
+  "legend": {
+    "floor": {
+      "color": [
+        0.871,
+        0.859,
+        0.827
+      ],
+      "label": "可走面"
+    },
+    "wall": {
+      "color": [
+        0.451,
+        0.49,
+        0.533
+      ],
+      "label": "墙体"
+    },
+    "doorway": {
+      "color": [
+        0.247,
+        0.561,
+        0.612
+      ],
+      "label": "门洞"
+    },
+    "window": {
+      "color": [
+        0.475,
+        0.659,
+        0.722
+      ],
+      "label": "窗"
+    },
+    "ramp": {
+      "color": [
+        0.824,
+        0.761,
+        0.647
+      ],
+      "label": "坡道"
+    },
+    "stair": {
+      "color": [
+        0.702,
+        0.639,
+        0.518
+      ],
+      "label": "楼梯"
+    },
+    "platform": {
+      "color": [
+        0.918,
+        0.906,
+        0.882
+      ],
+      "label": "平台"
+    },
+    "bridge": {
+      "color": [
+        0.776,
+        0.812,
+        0.847
+      ],
+      "label": "桥"
+    },
+    "railing": {
+      "color": [
+        0.353,
+        0.388,
+        0.427
+      ],
+      "label": "栏杆"
+    },
+    "prop": {
+      "color": [
+        0.286,
+        0.318,
+        0.353
+      ],
+      "label": "占位物"
+    }
+  },
+  "areas": [
+    {
+      "id": "A1",
+      "name": "中央庭院",
+      "kind": "explore",
+      "aabb": [
+        0,
+        40,
+        -20,
+        20,
+        0,
+        10
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "东回廊",
+      "kind": "combat",
+      "aabb": [
+        40,
+        70,
+        -12,
+        12,
+        0,
+        8
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "钟楼",
+      "kind": "climax",
+      "aabb": [
+        40,
+        70,
+        12,
+        36,
+        10,
+        24
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "地下暗渠",
+      "kind": "secret",
+      "aabb": [
+        10,
+        40,
+        -44,
+        -20,
+        -12,
+        0
+      ]
+    }
+  ],
+  "flow": {
+    "layout": "radial",
+    "hub": "N2",
+    "nodes": [
+      {
+        "id": "N10",
+        "label": "关卡开始",
+        "role": "start",
+        "areaId": "A1"
+      },
+      {
+        "id": "N2",
+        "label": "中央庭院",
+        "type": "explore",
+        "areaId": "A1",
+        "seconds": 90,
+        "intensity": 2
+      },
+      {
+        "id": "N1",
+        "label": "东回廊",
+        "type": "combat",
+        "areaId": "A2",
+        "seconds": 120,
+        "intensity": 3
+      },
+      {
+        "id": "N3",
+        "label": "回廊尽头",
+        "type": "explore",
+        "areaId": "A2",
+        "seconds": 60,
+        "intensity": 2,
+        "ui": {
+          "angle": 0
+        }
+      },
+      {
+        "id": "N4",
+        "label": "钟楼底",
+        "type": "explore",
+        "areaId": "A3",
+        "seconds": 60,
+        "intensity": 3
+      },
+      {
+        "id": "N5",
+        "label": "地下暗渠",
+        "type": "secret",
+        "areaId": "A4",
+        "seconds": 90,
+        "intensity": 3,
+        "ui": {
+          "angle": 180
+        }
+      },
+      {
+        "id": "N6",
+        "label": "捷径门",
+        "type": "transition",
+        "areaId": "A2",
+        "seconds": 15,
+        "intensity": 1
+      },
+      {
+        "id": "N7",
+        "label": "钟楼平台",
+        "type": "climax",
+        "areaId": "A3",
+        "seconds": 150,
+        "intensity": 4,
+        "ui": {
+          "angle": -90
+        }
+      },
+      {
+        "id": "N8",
+        "label": "暗渠深处",
+        "type": "secret",
+        "areaId": "A4",
+        "seconds": 90,
+        "intensity": 3
+      },
+      {
+        "id": "N9",
+        "label": "塔顶回望",
+        "type": "explore",
+        "areaId": "A3",
+        "seconds": 45,
+        "intensity": 2
+      },
+      {
+        "id": "N11",
+        "label": "关卡结束",
+        "role": "end",
+        "areaId": "A3"
+      }
+    ],
+    "edges": [
+      {
+        "from": "N10",
+        "to": "N1",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N2",
+        "to": "N1",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N2",
+        "to": "N3",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N2",
+        "to": "N5",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N2",
+        "to": "N7",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N1",
+        "to": "N4",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N4",
+        "to": "N6",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N4",
+        "to": "N8",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N7",
+        "to": "N9",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N9",
+        "to": "N11",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N6",
+        "to": "N2",
+        "route": "special",
+        "direction": "one-way"
+      },
+      {
+        "from": "N8",
+        "to": "N3",
+        "route": "special",
+        "direction": "one-way"
+      },
+      {
+        "from": "N9",
+        "to": "N5",
+        "route": "special",
+        "direction": "one-way"
+      },
+      {
+        "from": "N3",
+        "to": "N2",
+        "route": "secondary",
+        "direction": "two-way"
+      }
+    ]
+  },
+  "birdseye": {
+    "shapes": [
+      {
+        "id": "S1",
+        "areaId": "A1",
+        "kind": "floor",
+        "aabb": [
+          0,
+          40,
+          -20,
+          20,
+          0,
+          0.4
+        ]
+      },
+      {
+        "id": "S2",
+        "areaId": "A2",
+        "kind": "floor",
+        "aabb": [
+          40,
+          70,
+          -12,
+          12,
+          0,
+          0.4
+        ]
+      },
+      {
+        "id": "S3",
+        "areaId": "A3",
+        "kind": "floor",
+        "aabb": [
+          40,
+          70,
+          12,
+          36,
+          10,
+          10.4
+        ]
+      },
+      {
+        "id": "S4",
+        "areaId": "A4",
+        "kind": "floor",
+        "aabb": [
+          10,
+          40,
+          -44,
+          -20,
+          -12,
+          -11.6
+        ]
+      },
+      {
+        "id": "S5",
+        "areaId": "A3",
+        "kind": "ramp",
+        "aabb": [
+          40,
+          52,
+          0,
+          4,
+          0,
+          10
+        ]
+      }
+    ],
+    "markers": [
+      {
+        "id": "M1",
+        "areaId": "A1",
+        "kind": "spawn",
+        "pos": [
+          2,
+          0,
+          0
+        ],
+        "ref": "出生点"
+      }
+    ]
+  },
+  "topology": {
+    "nodeLevel": "area",
+    "links": [
+      {
+        "id": "L1",
+        "from": "A1",
+        "to": "A2",
+        "direction": "two-way"
+      },
+      {
+        "id": "L2",
+        "from": "A1",
+        "to": "A3",
+        "via": "S5",
+        "direction": "two-way"
+      },
+      {
+        "id": "L3",
+        "from": "A1",
+        "to": "A4",
+        "direction": "two-way"
+      }
+    ],
+    "exits": [
+      {
+        "id": "X1",
+        "node": "A3",
+        "gate": "one-way"
+      }
+    ],
+    "start": "A1"
+  },
+    "routeNodes": [
+    {
+      "id": "N1",
+      "kind": "main",
+      "name": "主路 1",
+      "pos": [
+        20,
+        0
+      ],
+      "start": true,
+      "end": false,
+      "emotion": []
+    },
+    {
+      "id": "N2",
+      "kind": "main",
+      "name": "主路 2",
+      "pos": [
+        55,
+        0
+      ],
+      "start": false,
+      "end": false,
+      "emotion": [
+        {
+          "label": "紧张"
+        }
+      ]
+    },
+    {
+      "id": "N3",
+      "kind": "main",
+      "name": "主路 3",
+      "pos": [
+        55,
+        24
+      ],
+      "start": false,
+      "end": true,
+      "emotion": [
+        {
+          "label": "放松"
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "kind": "secondary",
+      "name": "回环 1",
+      "pos": [
+        25,
+        -32
+      ],
+      "start": false,
+      "end": false,
+      "emotion": []
+    }
+  ],
+  "routeEdges": [
+    {
+      "id": "E1",
+      "a": "N1",
+      "b": "N2",
+      "oneWay": false
+    },
+    {
+      "id": "E2",
+      "a": "N2",
+      "b": "N3",
+      "oneWay": false
+    },
+    {
+      "id": "E3",
+      "a": "N1",
+      "b": "N4",
+      "oneWay": false
+    }
+  ]
+}

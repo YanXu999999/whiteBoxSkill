@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>关卡白盒工作台</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app" data-mode="whitebox">
+  <!-- 顶栏 · 全局动作 + 居中四个工作台页签 -->
+  <header class="topbar">
+    <div class="top-left">
+      <div class="brand">
+        <span class="dot"></span>
+        <span class="brand-name">关卡白盒工作台</span>
+      </div>
+      <div class="top-meta">
+        <span id="levelLabel" class="level-label muted">未打开关卡</span>
+        <span id="versionLabel" class="tag hidden">v—</span>
+        <span id="dirtyDot" class="dirty hidden">未保存</span>
+      </div>
+    </div>
+    <nav class="mode-tabs" id="modeTabs" aria-label="工作台页签">
+      <button data-mode="doc" title="内容设计（F1）：左目录 + 文档正文">内容设计<span class="tab-key">（F1）</span></button>
+      <button data-mode="flow" title="流程图（F2）：整幅看流程图">流程图<span class="tab-key">（F2）</span></button>
+      <button data-mode="concept" title="概括鸟瞰图（F3）：左工具面板 + 图占中右">概括鸟瞰图<span class="tab-key">（F3）</span></button>
+      <button data-mode="whitebox" title="白盒（F4）：左工具面板 + 中画布 + 选中出属性（· 键切 2D / 3D）">白盒<span class="tab-key">（F4）</span></button>
+      <button data-mode="check" title="开发项检查（F5）：按 区域 → 房间 → 内容 列出所有内容投放，可跳到白盒 3D 聚焦">开发项检查<span class="tab-key">（F5）</span></button>
+    </nav>
+    <div class="top-right">
+      <div class="seg axis-seg" id="axisMode" title="坐标轴口径（只影响怎么看，不改数据）">
+        <button data-axis="ue" class="active">UE 轴</button>
+        <button data-axis="unity">Unity 轴</button>
+      </div>
+      <div class="top-actions">
+        <button id="btnPrototypes" class="btn ghost" title="原型库：查看母版、审批入册、领到本工程并把拆好的部件摆进本关">原型库…</button>
+        <button id="btnOpenProject" class="btn ghost">打开工程…</button>
+        <button id="btnNewLevel" class="btn ghost">新建关卡…</button>
+        <button id="btnOpenFile" class="btn ghost">打开关卡…</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- 左栏 · 按页签换内容：地形工具（逐区白盒）；图页签是图工具，内容设计是文档目录 -->
+    <aside class="rail" id="rail">
+      <div class="tool-rail terrain-rail" id="toolRail"></div>
+      <div class="rail-splitter hidden" id="railSplitter" role="separator" aria-orientation="horizontal"
+        aria-label="拖动调整上下区域高度" tabindex="0" title="按住上下拖动，调整上下区域高度"></div>
+      <div class="rail-tabs hidden" id="railTabs" role="tablist" aria-label="白盒左栏切页"></div>
+      <div class="rail-scroll">
+        <div id="figRail" class="fig-rail hidden"></div>
+        <div id="contentRail" class="content-rail hidden"></div>
+        <div id="docTocRail" class="doc-toc-rail hidden"></div>
+      </div>
+      <div class="rail-foot" id="railFoot"></div>
+    </aside>
+
+    <!-- 中栏 · 展示窗口 -->
+    <section class="workspace">
+      <div class="viewbar" id="viewbar">
+        <div class="seg" id="skeletonSwitch" title="白盒 / 关卡骨架：同一份数据的两张脸；骨架模式只显示房间、平台、通道与出生点 / 存档点">
+          <button data-skeleton="0" class="active">白盒</button>
+          <button data-skeleton="1">关卡骨架</button>
+        </div>
+        <div class="seg" id="viewMode" title="白盒画布：按（·）切换 3D / 2D">
+          <button data-view="3d" title="切到 3D（·）">3D（·）</button>
+          <button data-view="2d" class="active" title="切到 2D（·）">2D（·）</button>
+        </div>
+        <button id="btnRefLayer" class="ref-pill" type="button" title="参考层：只读，不能选中">
+          <span class="ref-pill-name">参考层</span><span class="ref-pill-state">显示</span>
+        </button>
+        <div class="seg" id="style2d" title="2D 画法">
+          <button data-style="schema" class="active">示意</button>
+          <button data-style="plan">平面</button>
+        </div>
+        <div class="seg" id="levelFilter" title="楼层"></div>
+        <div class="seg" id="tools3d" title="3D 显示"></div>
+        <span class="spacer"></span>
+        <span class="hint" id="hintText"></span>
+        <button id="btnHiddenWalls" class="btn tiny hidden" title="显示全部被隐藏的墙（房间 / 自定义房间 / 通道）">已隐藏 0 面墙</button>
+        <button id="btnEngine" class="btn tiny" title="引擎：前置检查 → 备份 → 生成 → 冒烟 → 几何校验（关掉 UE 编辑器后跑）">引擎</button>
+        <button id="btnMeasure" class="btn tiny" title="量尺（M）：点两点读直线距离 / 水平距离 / 高差 / 坡度角；Shift 临时关吸附">量尺</button>
+        <button id="btnSnap" class="btn tiny on" type="button" aria-pressed="true" title="8 点吸附（点一下开关）；按住 Shift 临时关闭">吸附</button>
+        <button id="btnSnap3d" class="btn tiny on hidden" type="button" aria-haspopup="dialog" aria-controls="tfSnapPop" aria-expanded="false" title="3D 吸附：位置 / 旋转 / 缩放三类分别开关与调档；按住 X 临时反转">3D 吸附</button>
+        <button id="btnFit" class="btn tiny">全图</button>
+        <button id="btnDefaultView" class="btn tiny" title="恢复默认视角：斜 37° 俯视当前选中层的全部内容">默认视角</button>
+        <span class="zoom" id="zoomLabel">—</span>
+        <button id="btnHelp" class="btn tiny ghost" title="快捷键 / 帮助">?</button>
+      </div>
+      <div id="tfSnapPop" class="tf-snap-pop hidden" role="dialog" aria-label="3D 吸附设置">
+        <div class="tf-snap-head"><b>3D 吸附</b><span class="muted">按住 X 临时反转</span><button type="button" class="tf-snap-close" data-tf-snap-close aria-label="关闭">×</button></div>
+        <label class="tf-snap-row"><input type="checkbox" id="tfSnapMoveOn" checked><span>位移</span><input type="number" id="tfSnapMoveStep" min="0.01" step="0.01" value="0.1"><span class="muted">m</span></label>
+        <label class="tf-snap-row"><input type="checkbox" id="tfSnapRotateOn" checked><span>旋转</span><input type="number" id="tfSnapRotateStep" min="1" step="1" value="10"><span class="muted">°</span></label>
+        <label class="tf-snap-row"><input type="checkbox" id="tfSnapScaleOn" checked><span>缩放</span><input type="number" id="tfSnapScaleStep" min="1" step="5" value="25"><span class="muted">%</span></label>
+      </div>
+
+      <div class="stage-host">
+        <div class="stage-head" id="stageHead">
+          <span id="stageNo" class="stage-no">10</span>
+          <span id="stageName" class="stage-name">白盒</span>
+          <span id="stageGate" class="stage-gate"></span>
+        </div>
+        <div id="canvas2d" class="canvas2d"></div>
+        <div id="canvas3d" class="canvas3d hidden"></div>
+
+        <div id="figureHost" class="figure-host hidden">
+          <div class="figbar" id="figureBar"></div>
+          <div id="figWarn" class="fig-warn hidden"></div>
+          <div class="figcanvas" id="figureCanvas"></div>
+          <div class="flow-views" id="flowViews">
+            <div class="drawio-host hidden" id="drawioHost"></div>
+            <div class="flow-split-handle hidden" id="flowSplitHandle" role="separator" aria-orientation="vertical" title="左右拖动，调整流程图和气泡图的宽度"></div>
+            <div class="bubble-host hidden" id="bubbleHost"></div>
+          </div>
+          <div class="figempty hidden" id="figureEmpty"></div>
+        </div>
+
+        <div id="docHost" class="doc-host hidden">
+          <div class="docbar">
+            <button class="doc-tab doc-tab-monster" id="docTabMonster" type="button" data-action="pick-doc-page" data-page="monster" title="怪物设计：初期设计的怪物与内容里的投放点关联（表格直接改）">怪物设计</button>
+            <div class="doc-tabs" id="docTabs"></div>
+            <span class="spacer"></span>
+            <span class="doc-meta" id="docMeta"></span>
+            <button class="btn tiny doc-edit hidden" id="btnDocEdit" title="在工具里改这份 Markdown（Ctrl+E）">编辑文档</button>
+            <button class="btn tiny primary hidden" id="btnDocSave" title="Ctrl+S">保存</button>
+            <button class="btn tiny hidden" id="btnDocCancel">取消</button>
+            <button class="btn tiny hidden" id="btnDocPreview">预览</button>
+            <button class="btn tiny hidden" id="btnDocFolder" title="打开文档所在目录">目录</button>
+          </div>
+          <div class="docbody" id="docBody">
+            <article class="docmain" id="docMain"></article>
+            <textarea id="docEditor" class="doc-editor hidden" spellcheck="false" autocomplete="off"></textarea>
+          </div>
+          <div class="docempty hidden" id="docEmpty"></div>
+          <div id="monsterDesignHost" class="monster-design-host hidden"></div>
+        </div>
+
+        <div id="checkHost" class="check-host hidden"></div>
+
+        <div id="stagePlaceholder" class="placeholder hidden"></div>
+
+        <!-- 编辑操作条：只在画布视图里出现；新建走左栏工具，吸附在视图条 -->
+        <div id="floatTools" class="float-tools hidden" role="toolbar" aria-label="编辑操作">
+          <button id="btnPatrolPreview" class="ft" type="button" data-action="patrol-preview" aria-pressed="false" title="查看巡逻轨迹：所有带有效路径的敌人在 2D 画布上按路径移动（只预览，不改投放点位置；再点一次或开始编辑即关闭）">查看巡逻轨迹</button>
+          <span class="ft-sep"></span>
+          <button class="ft" data-action="cut" aria-pressed="false" title="剔除（开窗）：点一下，在墙上 / 栏杆上拖出矩形挖掉一块；Esc 取消">剔除</button>
+          <button class="ft hidden" id="btnLocalAdjust" data-action="local-adjust" aria-pressed="false" title="局部调整：选中房间类型构件后在 2D 拖一个矩形区域，可三轴移动或绕边倾斜">局部调整</button>
+          <span class="ft-sep"></span>
+          <button class="ft" data-action="duplicate" title="复制选中的对象（Ctrl+D）">复制</button>
+          <button class="ft" data-action="mirror-x" title="原地沿 X 翻面：不复制，门窗换到另一侧（只对构件工具有效）">镜像 X</button>
+          <button class="ft" data-action="mirror-y" title="原地沿 Y 翻面：不复制，门窗换到另一侧（只对构件工具有效）">镜像 Y</button>
+          <button class="ft" data-action="mirror-copy-x" title="贴选区外沿复制一份镜像到外侧（只对构件工具有效）">镜像复制 X</button>
+          <button class="ft" data-action="array-tools" title="按数量 / 间距复制多份，编号自动接（只对构件工具有效）">阵列…</button>
+          <span class="ft-sep"></span>
+          <button class="ft danger" data-action="delete" title="删除选中的对象（Delete）">删除</button>
+        </div>
+        <div id="localAdjustPanel" class="local-adjust-panel hidden" role="group" aria-label="局部调整"></div>
+        <div id="localAdjustPickBox" class="local-adjust-pickbox hidden"></div>
+
+        <!-- 量尺读数卡：量尺模式开着时出现在画布左下角（只读，不写数据） -->
+        <div id="measureCard" class="measure-card hidden"></div>
+
+        <!-- 选中房间 / 通道时在视口顶部中央出现的「隐藏 / 显示全部墙体 + 显示重叠墙体」快捷条；
+             选中单独创建的墙时同一位置放「从构件上取下」 -->
+        <div id="roomWallsQuick" class="room-walls-quick hidden"></div>
+
+        <!-- 2D 选中构件的顶部读数：这个构件在什么高度（底面标高，米） -->
+        <div id="selHeight" class="sel-height hidden"></div>
+
+        <!-- 视口下方红字：选中的通道 / 桥有哪一端够不着 / 只跟到 44° 为止（不挡操作） -->
+        <div id="linkWarn" class="link-warn hidden"></div>
+
+        <!-- 视口底部一行：武装通道 / 桥时提示 TAB 切换「起点高度按哪类构件判断」 -->
+        <div id="corridorStartHint" class="corridor-start-hint hidden"></div>
+
+        <!-- 提醒条叠列（左上角竖排，避免两条浮层叠在一起）：
+             上 = 关卡骨架的标尺提醒；下 = 山体提醒（3b-3a：山体盖住了出生点 / 门洞 / 通道·桥梁·窄檐 / 楼梯）。
+             只提醒不拦保存，点一条跳到对应的构件 / 标记。 -->
+        <div class="stage-warn-stack" style="position:absolute;left:14px;top:40px;z-index:7;display:flex;flex-direction:column;gap:6px;max-width:min(380px,42%);pointer-events:none">
+          <div id="skeletonWarn" class="skeleton-warn hidden" role="status" aria-live="polite" style="position:static;max-width:none"></div>
+          <div id="mountainWarn" class="skeleton-warn hidden" role="status" aria-live="polite" style="position:static;max-width:none"></div>
+        </div>
+
+        <!-- 选中一个六档怪物 / 触发召唤点时贴在它右上侧的快捷编辑面板（不透明） -->
+        <svg id="nearPanelLink" class="near-panel-link hidden" aria-hidden="true">
+          <line id="nearPanelLinkLine" x1="0" y1="0" x2="0" y2="0"></line>
+        </svg>
+        <div id="nearPanel" class="near-panel hidden" role="group" aria-label="选中对象快捷编辑"></div>
+      </div>
+
+      <!-- 白盒画布右下角：只读的当前操作 / 选中快捷键说明（原本的图例入口已移除） -->
+      <div id="shortcutHints" class="shortcut-hints hidden" role="note" aria-label="当前操作与快捷键说明"></div>
+
+      <!-- 底栏 · 计数 + 坐标读数 -->
+      <footer class="issuebar">
+        <div class="issue-counts" id="issueCounts">
+          <button class="p0" data-level="P0" title="问题列表：只看 P0 并定位">P0 <b id="cP0">0</b></button>
+          <button class="p1" data-level="P1" title="问题列表：只看 P1 并定位">P1 <b id="cP1">0</b></button>
+          <button class="p2" data-level="P2" title="问题列表：只看 P2 并定位">P2 <b id="cP2">0</b></button>
+        </div>
+        <button id="issueToggle" class="issue-summary" type="button"><span id="issueSummary">未校验</span></button>
+        <div id="issueList" class="issue-list hidden"></div>
+        <span class="spacer"></span>
+        <span id="coordReadout" class="coord">x —, y —, z —</span>
+        <span id="countReadout" class="coord"></span>
+      </footer>
+    </section>
+
+    <!-- 右栏 · 只有属性：选中才出现，收起后画布吃满 -->
+    <aside class="side hidden" id="side">
+      <div class="side-head">
+        <span class="side-title" id="sideTitle">属性</span>
+        <button class="side-close" id="btnSideClose" type="button" title="收起">×</button>
+      </div>
+      <div class="side-body" id="sidePanel"></div>
+    </aside>
+  </main>
+
+  <!-- 命令面板（Ctrl+K） -->
+  <div id="palette" class="palette hidden" role="dialog" aria-modal="true" aria-label="命令面板">
+    <div class="palette-backdrop"></div>
+    <div class="palette-card">
+      <div class="palette-head">
+        <span class="palette-mark">⌘</span>
+        <input id="paletteInput" type="text" placeholder="搜索区域 / 构件 / 标记，或跑命令…" autocomplete="off" spellcheck="false" />
+        <kbd>Esc</kbd>
+      </div>
+      <div id="paletteList" class="palette-list"></div>
+      <div class="palette-foot">
+        <span>↑↓ 选择 · Enter 执行 · Esc 关闭</span>
+        <span id="paletteCount" class="muted"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗栈：冲突 / 覆盖确认 / 帮助 -->
+  <div id="modalStack" class="modal-stack hidden"></div>
+
+  <!-- 点墙后在鼠标左侧 30px 出现的快捷开关（H 隐藏 / 显示这一段墙，G 替换为栏杆 / 恢复为墙） -->
+  <div id="wallQuick" class="wall-quick hidden" role="group" aria-label="墙段快捷操作"></div>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+<script src="bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# 岩石·大 — 山体部件库（Sculta-Pipe 源文件）
+# 摆放基准：底面构造中心在原点；+X 为宽，+Y 为深，+Z 向上；单位米。
+# 轮廓族：岩石（rock）；底面 6 边，半宽 1.9 m / 半深 1.6 m；顶点抖动 0.28，奇偶削减 0，种子 227。
+# 改形状请改本文件，再重新导出 model.glb / top.json / preview.png，并更新清单里的校验值。
+def poly(w, d, n, s, rot, jit, fl, cx, cy) = [(cx + w*cos(2*pi*i/n+rot)*((1-jit)+jit*rand(i,s))*(1-fl*(i%2)), cy + d*sin(2*pi*i/n+rot)*((1-jit)+jit*rand(i,s+7))*(1-fl*(i%2))) for i in range(n)]
+model = loft([(0, poly(1.9, 1.6, 6, 227, 0, 0.28, 0, 0, 0)), (0.9, poly(1.5, 1.25, 6, 227, 0.2, 0.28, 0, 0, 0)), (2.3, poly(0.45, 0.4, 6, 227, 0.5, 0.28, 0, 0, 0))]) | bisect(normal=(-0.211309, 0.365998, 0.906308), offset=2.084508) | bisect(normal=(-0.06505, -0.368915, 0.927184), offset=2.132523) | flat() | mat("rock", color=(0.294, 0.318, 0.345), emissive=(0.022, 0.024, 0.027), roughness=0.9)

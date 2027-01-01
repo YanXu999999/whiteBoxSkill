@@ -1,0 +1,482 @@
+{
+  "schema": "level-whitebox/stage-checklist/1",
+  "note": "阶段查看的唯一来源（2026-12-20 定稿《工作流与工具总图》5.5；同日 O6 瘦身：细项合并，90 → 43 条）。auto 是硬证据自动判定规则名；hints 只是文档关键词提示，不自动算完成。",
+  "stages": [
+    {
+      "id": "gate",
+      "number": null,
+      "name": "开工五问",
+      "scope": "level",
+      "goto": null,
+      "items": [
+        {
+          "id": "gate-ready",
+          "title": "开工五问 + 补充项已答齐",
+          "detail": "工程目录与关卡编号、3C 输入、类型与视角、定位与时长、概括鸟瞰图启停、原型需求；补充项（剧情背景、参考、非目标、已有资源、运行平台）缺了标待补。"
+        }
+      ]
+    },
+    {
+      "id": "s0",
+      "number": 0,
+      "name": "设计骨架",
+      "scope": "level",
+      "goto": "doc",
+      "items": [
+        {
+          "id": "s0-skeleton",
+          "title": "design.md 骨架 + 两个目录",
+          "detail": "design.md 骨架（未知写待补）+ design/ 与 BuildWhiteboxTool/。",
+          "auto": "design_file"
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "number": 1,
+      "name": "环境",
+      "scope": "project",
+      "goto": null,
+      "items": [
+        {
+          "id": "s1-reports",
+          "title": "环境报告与 MCP 报告已生成",
+          "detail": "环境、插件、路径的探测有记录。",
+          "auto": "env_reports"
+        },
+        {
+          "id": "s1-env",
+          "title": "必需项全绿 + 执行路径 / 冒烟 / 测试角色可用",
+          "detail": "引擎版本、插件、工程可写；MCP 优先 / Python 回退写明；首次接入冒烟通过；自带测试角色或你的角色对账通过。",
+          "hints": [
+            "BlockoutToolsPlugin",
+            "Blockout Tools",
+            "MCP",
+            "回退",
+            "冒烟",
+            "测试角色",
+            "角色对账"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "number": 2,
+      "name": "设计草案（完整、不锁稿）",
+      "scope": "level",
+      "goto": "doc",
+      "items": [
+        {
+          "id": "s2-story",
+          "title": "剧情 / 情绪 / 类型 / 定位",
+          "detail": "类型与视角（视角 + 玩法 + 结构类型）、定位与目标分钟数、剧情背景、情绪核心。",
+          "hints": [
+            "剧情背景",
+            "情绪核心",
+            "类型与视角",
+            "定位",
+            "时长"
+          ]
+        },
+        {
+          "id": "s2-core",
+          "title": "场景与空间：核心≥3 / 链接 / 拓展 / 每区尺寸初值 / 战斗空间需求 / 命名合规",
+          "detail": "核心场景≥3、链接场景、拓展场景、每区尺寸初值、每区战斗空间需求；命名用真实存在过的空间类型名。",
+          "hints": [
+            "核心场景",
+            "链接场景",
+            "拓展场景",
+            "尺寸初值",
+            "战斗空间需求"
+          ]
+        },
+        {
+          "id": "s2-boss",
+          "title": "BOSS 两档数量与归属",
+          "detail": "核心BOSS／普通BOSS 各多少、归哪里——只能你定，0 也有效。",
+          "hints": [
+            "BOSS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "number": 3,
+      "name": "3C 数值",
+      "scope": "level",
+      "goto": "doc",
+      "items": [
+        {
+          "id": "s3-metrics",
+          "title": "3C 核心数值已填（有出处，字段带中文说明）",
+          "detail": "胶囊、走速、跳跃、重力、台阶、坡度等核心字段；你给的或你授权默认值，只写键名算没填。",
+          "auto": "metrics",
+          "hints": [
+            "走路速度",
+            "walkSpeed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "number": 4,
+      "name": "3C 标尺",
+      "scope": "project",
+      "goto": null,
+      "items": [
+        {
+          "id": "s4-check",
+          "title": "十站标尺规格已出，回读校验通过",
+          "detail": "标尺_Ruler.json（展台阵列，不是旧走廊）已出；标尺_校验报告写 ok（不是失败 / 旧成功）。",
+          "auto": "ruler_check"
+        },
+        {
+          "id": "s4-accept",
+          "title": "你跑过十站并判定整关通过初步验收（含地面文字确认）",
+          "detail": "十站齐全、标注可读、跑得通、判定符合预期；贴图文字正反可读。",
+          "hints": [
+            "初步验收",
+            "地面文字"
+          ]
+        },
+        {
+          "id": "s4-sunlight",
+          "title": "标尺关自然光验收通过（白天 / 夜晚 × 户外展台 / R09 室内天花板 / 蹲伏矮门），工程级 自然光.json 已写",
+          "detail": "自然光验收只在标尺关做：按 day / night 两套参数分别生成（LW_RULER_SUNLIGHT），六格 UE 截图逐格确认阴影处不死黑；通过后写 BuildWhiteboxTool/标尺/自然光.json（day / night + 验收记录）。阈值以实测为准，不写死数值；工作台预览不算验收证据。"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "number": 5,
+      "name": "内容设计锁稿",
+      "scope": "level",
+      "goto": "doc",
+      "items": [
+        {
+          "id": "s5-locked",
+          "title": "内容设计已锁稿（尺寸改齐、BOSS 两档定值、你一次拍板）",
+          "detail": "按 3C／标尺实测改完尺寸与场景数；BOSS 两档数量仍是你定的值；拍板后才能往下锁依赖稿。",
+          "hints": [
+            "尺寸",
+            "BOSS",
+            "拍板"
+          ]
+        },
+        {
+          "id": "s5-mechanisms",
+          "title": "机关设计卡 7 项已写齐（有机关时）",
+          "detail": "基础机关／玩法机关，每张 design 卡 7 项必填；随内容锁稿一起拍板。",
+          "auto": "mechanism_design"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "number": 6,
+      "name": "原型工坊",
+      "scope": "level",
+      "goto": "check",
+      "items": [
+        {
+          "id": "s6-needs",
+          "title": "本关需要的原型已列（或你已点『不用／无需』）",
+          "detail": "角色能力／基础机关／玩法机关；不需要也要你点一下，不能自动不适用。"
+        },
+        {
+          "id": "s6-joined",
+          "title": "需要的机关已入册并在原型库点『加入』",
+          "detail": "加入 = 领到本工程 + 进本关白盒机关清单；必须先有本关机关设计卡；只有已入册的能加入。"
+        },
+        {
+          "id": "s6-accepted",
+          "title": "需要的原型已批准方案、先确认外形模型、自检、你亲手试过并判『通过入册』，依赖稿才锁",
+          "detail": "方案你批准 → 先只做外形模型给你看，你确认外形后再做功能并自检 candidate → 你亲手试过 → approved 入册后才可复用、才可锁依赖稿；方案批准不等于模型确认。"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "number": 7,
+      "name": "前置条件",
+      "scope": "level",
+      "goto": "doc",
+      "items": [
+        {
+          "id": "s7-space",
+          "title": "怪物：每区战斗空间需求 + 种类方向",
+          "detail": "每区最小长宽、掩体数、入口数、退路数；先定种类方向；复用只设计层且由你点名。",
+          "hints": [
+            "战斗空间需求",
+            "怪物"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "number": 8,
+      "name": "流程图（早版）",
+      "scope": "level",
+      "goto": "flow",
+      "items": [
+        {
+          "id": "s8-file",
+          "title": "流程图数据有节点与边，drawio 已出",
+          "detail": "level.json 的 flow.nodes / flow.edges 有数据，且 <编号>_流程图.drawio 已生成。",
+          "auto": "flow_file"
+        },
+        {
+          "id": "s8-check",
+          "title": "四类自查通过 + 数据校验无 P0",
+          "detail": "连线完整、连线正确、位置正确、可读； validate_layout 无 BAD_EDGE 等 P0。",
+          "hints": [
+            "自查"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "number": 9,
+      "name": "概括鸟瞰图（可选）",
+      "scope": "level",
+      "goto": "concept",
+      "items": [
+        {
+          "id": "s9-concepts",
+          "title": "概括鸟瞰图（启用时）已出",
+          "detail": "启用时：scenes + 概括图文件都在；不启用：自动不适用。",
+          "auto": "concept"
+        },
+        {
+          "id": "s9-accept",
+          "title": "拓扑门禁通过并已拍板（启用时）",
+          "detail": "启用时：拓扑连通门禁通过、你已拍板；不启用时门禁挪到 10 号开工前。"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "number": 10,
+      "name": "走动白盒",
+      "scope": "level",
+      "goto": "whitebox",
+      "items": [
+        {
+          "id": "s10-report",
+          "title": "全关可走面 / 边界 / 高差 / 门洞骨架已建，白盒报告通过",
+          "detail": "tag LW_GEN_L0，生成前先备份；白盒报告 status = passed。",
+          "auto": "whitebox_report"
+        },
+        {
+          "id": "s10-smoke",
+          "title": "冒烟回读通过",
+          "detail": "冒烟报告 status = passed。",
+          "auto": "smoke_report"
+        },
+        {
+          "id": "s10-run",
+          "title": "你跑过：从出生点能走到出口、不卡位、不掉出；门洞与高差符合 metrics",
+          "detail": "走通才算；尺寸从 3C 推。"
+        },
+        {
+          "id": "s10-sunlight",
+          "title": "整关自然光已按 sunlight 布置（natural 时太阳方位 / 高度、天光强度与颜色、曝光偏置、环境光下限按参数）",
+          "detail": "缺省 / uniform 保持现行均匀受光不变；natural 按标尺关已验证参数（day / night）或本关 custom 六字段布置，天光不遮蔽，不压 −84°、不关高件阴影；白盒报告「自然光」栏的引擎回读与参数一致（custom 属未验证）。"
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "number": 11,
+      "name": "玩法向规划",
+      "scope": "level",
+      "goto": "doc",
+      "items": [
+        {
+          "id": "s11-tiers",
+          "title": "六档怪物名称、特性、数量（你定）",
+          "detail": "Agent 不给建议数字。",
+          "hints": [
+            "六档"
+          ]
+        },
+        {
+          "id": "s11-accept",
+          "title": "玩法挑战 / 四类收集物 / 关键钥匙 / 学习梯度已排好，你已一次拍板",
+          "detail": "五类挑战按 引入→练习→变体→验证（首现 intro）；四类收集物数量；关键钥匙与锁图对齐；学习梯度与 2 新元素预算。",
+          "hints": [
+            "玩法挑战",
+            "收集物",
+            "钥匙",
+            "拍板"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "number": 12,
+      "name": "逐区投放",
+      "scope": "level",
+      "goto": "whitebox",
+      "perArea": true,
+      "items": [
+        {
+          "id": "place",
+          "title": "该区怪物／收集物／玩法挑战已落点",
+          "detail": "按区把内容落到坐标。",
+          "auto": "area_markers"
+        },
+        {
+          "id": "mechanisms",
+          "title": "该区机关已落位（初始状态／参数／控制关系齐）",
+          "detail": "逐区投放里填：initialState 必选，params 在原型范围内，controls 只连机关。",
+          "auto": "area_mechanisms"
+        },
+        {
+          "id": "plan",
+          "title": "该区区域图已出",
+          "detail": "<编号>_区域图_<区>.drawio。",
+          "auto": "area_drawio"
+        },
+        {
+          "id": "accept",
+          "title": "该区已拍板（锁图 / 明细文档 / 校验无 P0 / 多层区有分层平面）",
+          "detail": "本区锁图与设计一致；明细文档有该区一节；validate_layout 该区无 P0；floors≥2 的区有分层平面（剖面可选）；每区或成批拍板。"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "number": 13,
+      "name": "引导项与路径流程定稿",
+      "scope": "level",
+      "goto": "whitebox",
+      "items": [
+        {
+          "id": "s13-guides",
+          "title": "引导清单已填",
+          "detail": "引导目的：分类、一句意图、子节点（引用现有内容 / 独立节点，至少 1 个）、挂路线节点（nodeId）、有效性、完成度。",
+          "auto": "guides"
+        },
+        {
+          "id": "s13-goals",
+          "title": "长期 / 中期 / 短期目标已定稿",
+          "detail": "目标设计（level.json 的 goalDesign）：长期目标 1 句、至少 1 条中期目标、每条中期有文字 + 地图外的点 + 至少挂 1 个引导项（短期目标 = 引导项，guides[].midGoalId）。草稿可留空，缺项见下方待补清单；短期的文字沿用引导项的一句意图，不进设计文档。",
+          "auto": "goals"
+        },
+        {
+          "id": "s13-routes",
+          "title": "路径流程（路线与情绪）已定稿",
+          "detail": "网状路线（routeNodes / routeEdges）：节点带起点 / 终点，起点能走到终点、终点能被起点走到、每个节点至少连一条线段（四条连通性）；整关情绪词同时有「紧张」或「压迫」和「放松」（按词判，不排序）。",
+          "auto": "routes_main"
+        },
+        {
+          "id": "s13-accept",
+          "title": "你已拍板（引导清单 + 路线与情绪定稿）",
+          "detail": "内容放完后定稿；引导清单与路线与情绪一起你拍板。"
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "number": 14,
+      "name": "逐区白盒",
+      "scope": "level",
+      "goto": "whitebox",
+      "items": [
+        {
+          "id": "s14-built",
+          "title": "逐区白盒已建（一次一区）且该区可进可出、尺寸合 3C、标记位与详图一致",
+          "detail": "只加掩体、门洞细化、高差修正、投放位；tag LW_GEN_A<区>。"
+        },
+        {
+          "id": "s14-mechanisms",
+          "title": "机关已能交互运转（机关核对通过）",
+          "detail": "阶段 10 的静态外形不算；阶段 14 换可交互同一机关；mechanism_check 报告 status=passed。",
+          "auto": "mechanism_check"
+        },
+        {
+          "id": "s14-geometry",
+          "title": "几何校验通过",
+          "detail": "几何校验报告 status = passed（未执行不算）。",
+          "auto": "geometry_report"
+        },
+        {
+          "id": "s14-accept",
+          "title": "你抽检通过",
+          "detail": "你抽检跑关。"
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "number": 15,
+      "name": "实测与手调",
+      "scope": "level",
+      "goto": "whitebox",
+      "items": [
+        {
+          "id": "s15-run",
+          "title": "你进引擎实测过、手调过（如有），区域状态已记",
+          "detail": "你在游戏里跑过；手调内容不进 level.json，不对齐；_状态.json：planned → built → tested → handTuned → approved。"
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "number": 16,
+      "name": "差异审计与封版",
+      "scope": "level",
+      "goto": "doc",
+      "items": [
+        {
+          "id": "s16-diff",
+          "title": "差异审计报告已出",
+          "detail": "对最新 versions/vN.json 回读比对。",
+          "auto": "diff_report"
+        },
+        {
+          "id": "s16-intent",
+          "title": "每条差异已问过『是不是你要的』并定性",
+          "detail": "有意／无意／待定；无待定才封版。"
+        },
+        {
+          "id": "s16-baseline",
+          "title": "P01–P21 基线验收有结论",
+          "detail": "必测 13 项 + 选测 7 项；必测全有结论。"
+        },
+        {
+          "id": "s16-sunlight",
+          "title": "自然光状态已核对（natural 有标尺关验收记录；preset custom 没有匹配的重验记录即未验证，不得记通过）",
+          "detail": "对照 BuildWhiteboxTool/标尺/自然光.json 与 custom[]：day / night 继承已验证参数；custom 六字段与在案记录逐值相同才算已验证，否则回标尺关重验或由用户逐条豁免留痕。"
+        },
+        {
+          "id": "s16-human",
+          "title": "人工测试通过（你亲手跑过且满意）；机关逐条有你的结论；未过项已逐条豁免、留痕",
+          "detail": "最终标准。验收单『机关逐条』：每张设计卡、每处落点列回读结果和你的亲手结论（通过／未过／豁免）。没有悄悄算过。",
+          "hints": [
+            "机关逐条"
+          ]
+        },
+        {
+          "id": "s16-versions",
+          "title": "版本快照已存",
+          "detail": "versions/vN.json 有快照。",
+          "auto": "versions"
+        },
+        {
+          "id": "s16-approved",
+          "title": "已封版（approvedAt / approvedBy 已写）",
+          "detail": "冻结版本，写变更记录。",
+          "auto": "approved"
+        }
+      ]
+    }
+  ]
+}

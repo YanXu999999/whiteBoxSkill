@@ -1,0 +1,1547 @@
+{
+  "schema": "level-whitebox-mountain-library/1",
+  "version": 1,
+  "note": "山体部件库（只读）。文件路径相对 model-library/mountain/；按轮廓族分组，供山体生成器拼接；不参与机关模型库自检。",
+  "entries": [
+    {
+      "id": "mountain.peak.a",
+      "rev": 1,
+      "name": "尖峰·主峰",
+      "family": "peak",
+      "familyName": "尖峰",
+      "tags": [
+        "山体部件",
+        "尖峰",
+        "主峰"
+      ],
+      "summary": "尖峰·主峰：凹轮廓收成尖顶的独立峰块，作山峰主峰或次峰。底面 8 边、半宽 7.5 m / 半深 6.2 m、高 12 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.peak.a/model.glb",
+        "top": "mountain.peak.a/top.json",
+        "thumb": "mountain.peak.a/preview.png",
+        "source": "mountain.peak.a/model.sculta",
+        "mesh": "mountain.peak.a/mesh.json"
+      },
+      "size": [
+        14.5222,
+        11.1142,
+        12.0
+      ],
+      "bbox": [
+        -7.3119,
+        -5.6882,
+        7.2103,
+        5.426
+      ],
+      "height": [
+        0.0,
+        12.0
+      ],
+      "base": {
+        "halfW": 7.5,
+        "halfD": 6.2,
+        "sides": 8
+      },
+      "mesh": {
+        "verts": 64,
+        "faces": 58,
+        "tris": 124
+      },
+      "sha256": {
+        "glb": "efbd052cf24d0f51f970f57e98ac39710f513feaebeb6b87e7f5bb60a47d61fe",
+        "top": "26df28952cab396a3ecd0e0f5756324ff0140ea1ba8d19dcb1533fe4aebddb7d",
+        "thumb": "58cfe3373c9281a3307af1888d6cd074dbc38a295b6db59b166ad6d974b7b6cc",
+        "source": "e8c7c4ae33f259e1d42f146dd4d57641d3d190350f9642a4271add489083345a",
+        "mesh": "f49166339eb2bede157cff008adb729affa030f6739f864e3e0644d3e6a7792f"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.peak.b",
+      "rev": 1,
+      "name": "尖峰·次峰",
+      "family": "peak",
+      "familyName": "尖峰",
+      "tags": [
+        "山体部件",
+        "尖峰",
+        "次峰"
+      ],
+      "summary": "尖峰·次峰：凹轮廓收成尖顶的独立峰块，作山峰主峰或次峰。底面 7 边、半宽 6 m / 半深 5.2 m、高 10 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.peak.b/model.glb",
+        "top": "mountain.peak.b/top.json",
+        "thumb": "mountain.peak.b/preview.png",
+        "source": "mountain.peak.b/model.sculta",
+        "mesh": "mountain.peak.b/mesh.json"
+      },
+      "size": [
+        10.1577,
+        8.2394,
+        10.0
+      ],
+      "bbox": [
+        -4.5491,
+        -3.9426,
+        5.6086,
+        4.2968
+      ],
+      "height": [
+        0.0,
+        10.0
+      ],
+      "base": {
+        "halfW": 6.0,
+        "halfD": 5.2,
+        "sides": 7
+      },
+      "mesh": {
+        "verts": 56,
+        "faces": 51,
+        "tris": 108
+      },
+      "sha256": {
+        "glb": "20f20bd50914618119108b2eb740d8e4a63dc392cb20dc6042af36a3c2477989",
+        "top": "2610c1f63c6e5b563904a9aad4ac23194b808dc3b39981e0ba84c488da36b01e",
+        "thumb": "16c39def5b97e769ffa9b7d450fe98b0cbfb9620a069d294a766f64ebe5ac2b1",
+        "source": "bd707393d8b5f07a082418572366bf779e049ebfb50b28c0ca23c2a061e1ef11",
+        "mesh": "cf1caf07f7c9556094a7e9038239c4492c3d3d8a0b38bde5f57d194646b8f58e"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.peak.c",
+      "rev": 1,
+      "name": "尖峰·矮峰",
+      "family": "peak",
+      "familyName": "尖峰",
+      "tags": [
+        "山体部件",
+        "尖峰",
+        "矮峰"
+      ],
+      "summary": "尖峰·矮峰：凹轮廓收成尖顶的独立峰块，作山峰主峰或次峰。底面 5 边、半宽 5 m / 半深 4.4 m、高 8 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.peak.c/model.glb",
+        "top": "mountain.peak.c/top.json",
+        "thumb": "mountain.peak.c/preview.png",
+        "source": "mountain.peak.c/model.sculta",
+        "mesh": "mountain.peak.c/mesh.json"
+      },
+      "size": [
+        8.1575,
+        6.4052,
+        8.0
+      ],
+      "bbox": [
+        -3.6416,
+        -3.8073,
+        4.5159,
+        2.5979
+      ],
+      "height": [
+        0.0,
+        8.0
+      ],
+      "base": {
+        "halfW": 5.0,
+        "halfD": 4.4,
+        "sides": 5
+      },
+      "mesh": {
+        "verts": 40,
+        "faces": 37,
+        "tris": 76
+      },
+      "sha256": {
+        "glb": "026ff03b0f9c9bf8346fc71feb390e2e60a8c63cae4e364c8ec5e60d9db713c7",
+        "top": "37270f2ff12f2e2ac99fc488f7319ca8c8e5d3e75724b0cfd80d0e6981905062",
+        "thumb": "294b17b582a9e9710b9a6170d7cb310631fc1597aa1962dd108c7d3638585124",
+        "source": "1686dec9cbe4ecf31efb72212e89f41cc6c3d7a23b244fc007700ea0418b89ab",
+        "mesh": "f5d019b93af36009fab8c279578688369aa3e2d54b157d64c6b454f206587db9"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.peak.d",
+      "rev": 1,
+      "name": "尖峰·小峰",
+      "family": "peak",
+      "familyName": "尖峰",
+      "tags": [
+        "山体部件",
+        "尖峰",
+        "小峰"
+      ],
+      "summary": "尖峰·小峰：凹轮廓收成尖顶的独立峰块，作山峰主峰或次峰。底面 6 边、半宽 4 m / 半深 3.4 m、高 6.5 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.peak.d/model.glb",
+        "top": "mountain.peak.d/top.json",
+        "thumb": "mountain.peak.d/preview.png",
+        "source": "mountain.peak.d/model.sculta",
+        "mesh": "mountain.peak.d/mesh.json"
+      },
+      "size": [
+        6.4429,
+        5.1901,
+        6.5
+      ],
+      "bbox": [
+        -2.9726,
+        -2.5484,
+        3.4703,
+        2.6418
+      ],
+      "height": [
+        0.0,
+        6.5
+      ],
+      "base": {
+        "halfW": 4.0,
+        "halfD": 3.4,
+        "sides": 6
+      },
+      "mesh": {
+        "verts": 48,
+        "faces": 44,
+        "tris": 92
+      },
+      "sha256": {
+        "glb": "4eafd7aace154230b643d3470e691ad90fa9a31499416a9ff1129d77d1496e17",
+        "top": "c8d6966893d85016b61b08ee42d641093ec27b56a2f8bae7262c5803c5aa8f86",
+        "thumb": "55eacfa2503ad35b0471b5ef8832fcb7419d7188e7f1653d11fb2312e7748b6e",
+        "source": "fdac1f5dc6aa1eabad530a4410d6147909e2bc79b9e7a4a663ea55cfc08f7386",
+        "mesh": "c5096138a9b6f455b01f553d404c5f781b22b7c5867facd9b68e7baf7d701be3"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.peak.e",
+      "rev": 1,
+      "name": "尖峰·高主峰",
+      "family": "peak",
+      "familyName": "尖峰",
+      "tags": [
+        "山体部件",
+        "尖峰",
+        "高主峰"
+      ],
+      "summary": "尖峰·高主峰：凹轮廓收成尖顶的独立峰块，作山峰主峰或次峰。底面 9 边、半宽 8.5 m / 半深 7 m、高 14 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.peak.e/model.glb",
+        "top": "mountain.peak.e/top.json",
+        "thumb": "mountain.peak.e/preview.png",
+        "source": "mountain.peak.e/model.sculta",
+        "mesh": "mountain.peak.e/mesh.json"
+      },
+      "size": [
+        14.6398,
+        11.7661,
+        14.0
+      ],
+      "bbox": [
+        -6.8941,
+        -5.2961,
+        7.7457,
+        6.47
+      ],
+      "height": [
+        0.0,
+        14.0
+      ],
+      "base": {
+        "halfW": 8.5,
+        "halfD": 7.0,
+        "sides": 9
+      },
+      "mesh": {
+        "verts": 72,
+        "faces": 65,
+        "tris": 140
+      },
+      "sha256": {
+        "glb": "b5c811bbd7bd2f4802753fab909e5df4aa1aa68f22ee73f4853a91f9726bd9be",
+        "top": "b1458192932c1f055b5a146a0dc5ea1c5189484e608ebf7911a207aa099ae4f8",
+        "thumb": "397881846a340f2591c02d8a816683ebe6b6f40103ad9a7114db9cfeb15c1865",
+        "source": "77dad96670ac379510d675af4d1cba03cdba905147ce0bba4b18c1587cba5a5b",
+        "mesh": "c3467e657ea7fcda52c765987a03abeb92e7cfe937b4793d09009d603a8954cd"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.skew.a",
+      "rev": 1,
+      "name": "斜峰·大",
+      "family": "skew",
+      "familyName": "斜峰",
+      "tags": [
+        "山体部件",
+        "斜峰",
+        "大"
+      ],
+      "summary": "斜峰·大：顶部斜切的峰块，一侧陡一侧缓，用来打破对称。底面 7 边、半宽 6.6 m / 半深 5.4 m、高 11 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.skew.a/model.glb",
+        "top": "mountain.skew.a/top.json",
+        "thumb": "mountain.skew.a/preview.png",
+        "source": "mountain.skew.a/model.sculta",
+        "mesh": "mountain.skew.a/mesh.json"
+      },
+      "size": [
+        11.6313,
+        9.2999,
+        8.7446
+      ],
+      "bbox": [
+        -5.9035,
+        -4.0807,
+        5.7278,
+        5.2192
+      ],
+      "height": [
+        0.0,
+        8.7446
+      ],
+      "base": {
+        "halfW": 6.6,
+        "halfD": 5.4,
+        "sides": 7
+      },
+      "mesh": {
+        "verts": 50,
+        "faces": 96,
+        "tris": 96
+      },
+      "sha256": {
+        "glb": "82774af74fd5fa965fe561a892054f6a050ef055b1cac5bebf0e1137081fe627",
+        "top": "ee44662958b9f49cd75a23b8895d7f4feb78f5948f5a016af0aa44e8d68c287e",
+        "thumb": "d597f7c6c99615b089437d7ec720feab44353221ef815b650399e04108b7a4ab",
+        "source": "4d827ac1832b56212ac8331fcde79fac861e12547787b1cd17a7a0a03f11c59b",
+        "mesh": "2e4d83d03d2406022ff3b11bd83e9adf41bfc59ba10f529bb66132ee83632557"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.skew.b",
+      "rev": 1,
+      "name": "斜峰·中",
+      "family": "skew",
+      "familyName": "斜峰",
+      "tags": [
+        "山体部件",
+        "斜峰",
+        "中"
+      ],
+      "summary": "斜峰·中：顶部斜切的峰块，一侧陡一侧缓，用来打破对称。底面 6 边、半宽 5.4 m / 半深 4.6 m、高 9 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.skew.b/model.glb",
+        "top": "mountain.skew.b/top.json",
+        "thumb": "mountain.skew.b/preview.png",
+        "source": "mountain.skew.b/model.sculta",
+        "mesh": "mountain.skew.b/mesh.json"
+      },
+      "size": [
+        9.0606,
+        7.2473,
+        6.9575
+      ],
+      "bbox": [
+        -4.421,
+        -3.654,
+        4.6396,
+        3.5932
+      ],
+      "height": [
+        0.0,
+        6.9575
+      ],
+      "base": {
+        "halfW": 5.4,
+        "halfD": 4.6,
+        "sides": 6
+      },
+      "mesh": {
+        "verts": 42,
+        "faces": 80,
+        "tris": 80
+      },
+      "sha256": {
+        "glb": "7a540953f5596155f78b5b362cc49d790b3a57259b741fa97c88ba93e08fac92",
+        "top": "a01fb5ed9e2b3f5980c2ac8135db9b7bc3749a3492e384c478ef7c21b5f29f4d",
+        "thumb": "7f58e9c5ed4a3c98d335d135c3e5623a1bf77996d453cdca16b7c089ad2bb8ef",
+        "source": "d162ce04db0a947902cfe2ddec8856ec7da2cc06baef912ed7f173c715d5c061",
+        "mesh": "44432b6deae78c05c62eec249a14e7f068ca3370ddc3284331fbe613a4828e2a"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.skew.c",
+      "rev": 1,
+      "name": "斜峰·小",
+      "family": "skew",
+      "familyName": "斜峰",
+      "tags": [
+        "山体部件",
+        "斜峰",
+        "小"
+      ],
+      "summary": "斜峰·小：顶部斜切的峰块，一侧陡一侧缓，用来打破对称。底面 6 边、半宽 4.4 m / 半深 3.8 m、高 7 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.skew.c/model.glb",
+        "top": "mountain.skew.c/top.json",
+        "thumb": "mountain.skew.c/preview.png",
+        "source": "mountain.skew.c/model.sculta",
+        "mesh": "mountain.skew.c/mesh.json"
+      },
+      "size": [
+        7.3511,
+        6.301,
+        5.4165
+      ],
+      "bbox": [
+        -3.2323,
+        -3.0243,
+        4.1188,
+        3.2768
+      ],
+      "height": [
+        0.0,
+        5.4165
+      ],
+      "base": {
+        "halfW": 4.4,
+        "halfD": 3.8,
+        "sides": 6
+      },
+      "mesh": {
+        "verts": 45,
+        "faces": 86,
+        "tris": 86
+      },
+      "sha256": {
+        "glb": "076b61e866889a55c2af5fb94589c70ce6ae4a99c01b7ddd035ddb379b07ec68",
+        "top": "1e3341a6b8ebe1c35635a73012de0144e665e8b70533f1a67b8896c3b6529bc5",
+        "thumb": "ebbcecb634cd265d9435088bea431a3cf94a8f69cb96602f6063f863b3390afe",
+        "source": "329c2c43487c0a3094bdc528a0fb2275d06f483904224917d7166f34d23a369b",
+        "mesh": "3acd120c622088b50f7cd6db4d0fbfa00b08347a7b2aa9ff88b2a48878401e0f"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.ridge.a",
+      "rev": 1,
+      "name": "脊·长",
+      "family": "ridge",
+      "familyName": "脊",
+      "tags": [
+        "山体部件",
+        "脊",
+        "长"
+      ],
+      "summary": "脊·长：长条底面、短轴收成刀脊的长岭块。底面 8 边、半宽 8 m / 半深 3 m、高 9 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.ridge.a/model.glb",
+        "top": "mountain.ridge.a/top.json",
+        "thumb": "mountain.ridge.a/preview.png",
+        "source": "mountain.ridge.a/model.sculta",
+        "mesh": "mountain.ridge.a/mesh.json"
+      },
+      "size": [
+        14.3521,
+        5.7198,
+        9.0
+      ],
+      "bbox": [
+        -7.1535,
+        -2.8283,
+        7.1986,
+        2.8914
+      ],
+      "height": [
+        0.0,
+        9.0
+      ],
+      "base": {
+        "halfW": 8.0,
+        "halfD": 3.0,
+        "sides": 8
+      },
+      "mesh": {
+        "verts": 64,
+        "faces": 58,
+        "tris": 124
+      },
+      "sha256": {
+        "glb": "95c758ae90825efd02daf2ca9c8e7e0007d8b3b314318db308a55ef1f76f0978",
+        "top": "2308f5bad26d62abe07144959a4f5f6f897261d8fb84653d11b3094e2725616b",
+        "thumb": "91eea79e5ea0b94df038781bdce7517b7edcca7bf04a32da8a69441fa9276c43",
+        "source": "6ff61d4e6db3b0a1fc5ab68777d9b498dc9726fda883fadd5b600a74f9944bde",
+        "mesh": "b779228d060156c9f492faf9caabde328dc93324c0dca369669c438791388d17"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.ridge.b",
+      "rev": 1,
+      "name": "脊·中",
+      "family": "ridge",
+      "familyName": "脊",
+      "tags": [
+        "山体部件",
+        "脊",
+        "中"
+      ],
+      "summary": "脊·中：长条底面、短轴收成刀脊的长岭块。底面 8 边、半宽 6.5 m / 半深 2.6 m、高 7 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.ridge.b/model.glb",
+        "top": "mountain.ridge.b/top.json",
+        "thumb": "mountain.ridge.b/preview.png",
+        "source": "mountain.ridge.b/model.sculta",
+        "mesh": "mountain.ridge.b/mesh.json"
+      },
+      "size": [
+        12.2222,
+        4.8462,
+        7.0
+      ],
+      "bbox": [
+        -6.2418,
+        -2.5966,
+        5.9804,
+        2.2496
+      ],
+      "height": [
+        0.0,
+        7.0
+      ],
+      "base": {
+        "halfW": 6.5,
+        "halfD": 2.6,
+        "sides": 8
+      },
+      "mesh": {
+        "verts": 64,
+        "faces": 58,
+        "tris": 124
+      },
+      "sha256": {
+        "glb": "2933a0032de164349601767d556434fc090205c0a5e5dd7b83b4994296dc7ea5",
+        "top": "078c01e34f325b19bbe4c845813a85ebf50ffc5bd2000bd8bdcb22dfa4354b1a",
+        "thumb": "17894195b03179897752f4488ade832c32c5af537a6a57fee50684eaf401ea98",
+        "source": "db499901561a7f898120f68517bb3de660a228f9ff5d7a268442294cc0f94bc4",
+        "mesh": "cf07b644e4689f49eceb20d6b3c609b15789c4f8797b0e3ebb9eb071e935a1e4"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.ridge.c",
+      "rev": 1,
+      "name": "脊·高长",
+      "family": "ridge",
+      "familyName": "脊",
+      "tags": [
+        "山体部件",
+        "脊",
+        "高长"
+      ],
+      "summary": "脊·高长：长条底面、短轴收成刀脊的长岭块。底面 10 边、半宽 10 m / 半深 3.4 m、高 11 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.ridge.c/model.glb",
+        "top": "mountain.ridge.c/top.json",
+        "thumb": "mountain.ridge.c/preview.png",
+        "source": "mountain.ridge.c/model.sculta",
+        "mesh": "mountain.ridge.c/mesh.json"
+      },
+      "size": [
+        17.6183,
+        6.1112,
+        11.0
+      ],
+      "bbox": [
+        -7.9445,
+        -3.2205,
+        9.6738,
+        2.8907
+      ],
+      "height": [
+        0.0,
+        11.0
+      ],
+      "base": {
+        "halfW": 10.0,
+        "halfD": 3.4,
+        "sides": 10
+      },
+      "mesh": {
+        "verts": 80,
+        "faces": 72,
+        "tris": 156
+      },
+      "sha256": {
+        "glb": "dfdd581dbb1fa7505961b1597dd16eb35845450522d1c566136933205ba60d96",
+        "top": "a7cef0cbba1685df1054c144be650473bc05b95fa53bf503aea5ca9c09d287b3",
+        "thumb": "27c318931a9319c00921a20063c3e4d7dae21670d15a4f3f0792a9eb695ba9ac",
+        "source": "8dda53cd0faddfac975886f8d2e5838e7f1138efbf9cb29264c5da1585490112",
+        "mesh": "b51ab30ae480af64e74cc98fae8b2b42612656b27a961b0e31fc05ef071d5108"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.cliff.a",
+      "rev": 1,
+      "name": "崖壁·高",
+      "family": "cliff",
+      "familyName": "崖壁",
+      "tags": [
+        "山体部件",
+        "崖壁",
+        "高"
+      ],
+      "summary": "崖壁·高：侧面近竖直、顶部弧形收圆的崖壁块。底面 10 边、半宽 7 m / 半深 2.6 m、高 11 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.cliff.a/model.glb",
+        "top": "mountain.cliff.a/top.json",
+        "thumb": "mountain.cliff.a/preview.png",
+        "source": "mountain.cliff.a/model.sculta",
+        "mesh": "mountain.cliff.a/mesh.json"
+      },
+      "size": [
+        12.5031,
+        4.721,
+        11.0
+      ],
+      "bbox": [
+        -6.1783,
+        -2.308,
+        6.3248,
+        2.4129
+      ],
+      "height": [
+        0.0,
+        11.0
+      ],
+      "base": {
+        "halfW": 7.0,
+        "halfD": 2.6,
+        "sides": 10
+      },
+      "mesh": {
+        "verts": 70,
+        "faces": 62,
+        "tris": 136
+      },
+      "sha256": {
+        "glb": "9154e2cec37c08117394176aa032ae4091b0a07e6f43a6fc7da9b0fa95e7d8c4",
+        "top": "a35664d984c5dae9f9305ae93c6366e2a70c72c14c1a4c0ac9dff326671e31e4",
+        "thumb": "018171688d4c3a81f6eec447eef87399ea4ab0e5bac4544677c61ddd4cb245d3",
+        "source": "b88fc098f3c38af99cc346c7da10d8e011c0baf44f66b6d42f29cec005c4884b",
+        "mesh": "0b3b700d2364f5be2217109cd09a53e107fc5aa5b33f145a3b317cec503d1470"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.cliff.b",
+      "rev": 1,
+      "name": "崖壁·中",
+      "family": "cliff",
+      "familyName": "崖壁",
+      "tags": [
+        "山体部件",
+        "崖壁",
+        "中"
+      ],
+      "summary": "崖壁·中：侧面近竖直、顶部弧形收圆的崖壁块。底面 9 边、半宽 5.5 m / 半深 2.3 m、高 9 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.cliff.b/model.glb",
+        "top": "mountain.cliff.b/top.json",
+        "thumb": "mountain.cliff.b/preview.png",
+        "source": "mountain.cliff.b/model.sculta",
+        "mesh": "mountain.cliff.b/mesh.json"
+      },
+      "size": [
+        10.2349,
+        3.9927,
+        9.0
+      ],
+      "bbox": [
+        -4.7922,
+        -1.921,
+        5.4427,
+        2.0717
+      ],
+      "height": [
+        0.0,
+        9.0
+      ],
+      "base": {
+        "halfW": 5.5,
+        "halfD": 2.3,
+        "sides": 9
+      },
+      "mesh": {
+        "verts": 63,
+        "faces": 56,
+        "tris": 122
+      },
+      "sha256": {
+        "glb": "93b70f3f1e1df44be6a8de2ab4a3759a31f9275d51f06843246b310e08b84d5f",
+        "top": "ea60d3d920c43327210e70e607485dbee81ec12318ad2c9458f434d43b3ac75b",
+        "thumb": "3beab0600670c01d91a834db15f1ec78ca9ce818325797e5522b29fdb33eb26d",
+        "source": "2a2377622620b1ea589cdbb72c9b1f5d1964915985e5160ff684381a23569bb5",
+        "mesh": "19ddaa7a16c6e21eea2223637b73908fa17401945fd229c590523bf8dcd3ae49"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.cliff.c",
+      "rev": 1,
+      "name": "崖壁·矮",
+      "family": "cliff",
+      "familyName": "崖壁",
+      "tags": [
+        "山体部件",
+        "崖壁",
+        "矮"
+      ],
+      "summary": "崖壁·矮：侧面近竖直、顶部弧形收圆的崖壁块。底面 8 边、半宽 4.5 m / 半深 2 m、高 7 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.cliff.c/model.glb",
+        "top": "mountain.cliff.c/top.json",
+        "thumb": "mountain.cliff.c/preview.png",
+        "source": "mountain.cliff.c/model.sculta",
+        "mesh": "mountain.cliff.c/mesh.json"
+      },
+      "size": [
+        8.4051,
+        3.8679,
+        7.0
+      ],
+      "bbox": [
+        -4.0334,
+        -1.8889,
+        4.3717,
+        1.979
+      ],
+      "height": [
+        0.0,
+        7.0
+      ],
+      "base": {
+        "halfW": 4.5,
+        "halfD": 2.0,
+        "sides": 8
+      },
+      "mesh": {
+        "verts": 56,
+        "faces": 50,
+        "tris": 108
+      },
+      "sha256": {
+        "glb": "83c8f6b82ba1c433046873f4728a69a6639d427a310c40addce17449f7f30e9d",
+        "top": "a9ce80afbb1584dd2bb68b175bcee3602c95aa8cb9cfbc0b6b193fe351d06a23",
+        "thumb": "a44147ff7f361b82adb47a8c9d0afbc73e13f30acbe66a99fdd85855b193db6b",
+        "source": "271594f51b60a9f933322207394e6da0c45cafcccac85aabd372025da033a94f",
+        "mesh": "1220ada69e2ebb2fcb6bd00c16f2a710a0315c69596a35e3a27a35ffacdb742b"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.cliff.d",
+      "rev": 1,
+      "name": "崖壁·主壁",
+      "family": "cliff",
+      "familyName": "崖壁",
+      "tags": [
+        "山体部件",
+        "崖壁",
+        "主壁"
+      ],
+      "summary": "崖壁·主壁：侧面近竖直、顶部弧形收圆的崖壁块。底面 11 边、半宽 8 m / 半深 2.8 m、高 12 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.cliff.d/model.glb",
+        "top": "mountain.cliff.d/top.json",
+        "thumb": "mountain.cliff.d/preview.png",
+        "source": "mountain.cliff.d/model.sculta",
+        "mesh": "mountain.cliff.d/mesh.json"
+      },
+      "size": [
+        15.0752,
+        4.9958,
+        12.0
+      ],
+      "bbox": [
+        -7.4556,
+        -2.5908,
+        7.6197,
+        2.4049
+      ],
+      "height": [
+        0.0,
+        12.0
+      ],
+      "base": {
+        "halfW": 8.0,
+        "halfD": 2.8,
+        "sides": 11
+      },
+      "mesh": {
+        "verts": 77,
+        "faces": 68,
+        "tris": 150
+      },
+      "sha256": {
+        "glb": "0160a76852534edc9c9b77abbdaa16e86f0107390c472154e807a942e5b18ec4",
+        "top": "53bc31698a42e2eb190a2231c52cae16ce3268e3b5dbff55bdce1f9589a0afe2",
+        "thumb": "12b9d271ce0f2bd8d53eda02328eff335dacc680fd2cf0fe9450de10236c9809",
+        "source": "2350d9b8c5a9ba540604eb4a0411557fff90f6d1b5d94994c039dee34d1fdaf1",
+        "mesh": "af9cee8db00b9dc7e73059301045b8af2edda367316825033c51923d94624535"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.mesa.a",
+      "rev": 1,
+      "name": "台地·高主台",
+      "family": "mesa",
+      "familyName": "台地",
+      "tags": [
+        "山体部件",
+        "台地",
+        "高主台"
+      ],
+      "summary": "台地·高主台：平顶带台缘台阶的台地块。底面 9 边、半宽 7 m / 半深 5 m、高 12 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.mesa.a/model.glb",
+        "top": "mountain.mesa.a/top.json",
+        "thumb": "mountain.mesa.a/preview.png",
+        "source": "mountain.mesa.a/model.sculta",
+        "mesh": "mountain.mesa.a/mesh.json"
+      },
+      "size": [
+        12.8767,
+        9.0065,
+        12.0
+      ],
+      "bbox": [
+        -6.0646,
+        -4.2141,
+        6.8122,
+        4.7924
+      ],
+      "height": [
+        0.0,
+        12.0
+      ],
+      "base": {
+        "halfW": 7.0,
+        "halfD": 5.0,
+        "sides": 9
+      },
+      "mesh": {
+        "verts": 54,
+        "faces": 47,
+        "tris": 104
+      },
+      "sha256": {
+        "glb": "65dddda18b0fdf3a191906d2c7a4c60d483bef8bac9139c8e7a9aa9f1fd6c0a8",
+        "top": "4bf62162be335cd04ca7834c83dd33a92f9cacb07bc564fb45bdd3dd14e7c8af",
+        "thumb": "61ea78ca0f7cd4a95c314f19c14f64ffdaa7663298ca52710d21979678c035c9",
+        "source": "e4a1f5762f785b815fef56d4d8880321f23aa30f88465daf8e2697d0c1a7030b",
+        "mesh": "27423641ca1fb2d1271e49846258f46b72d035143dbc38e0b5c7b870b93873e5"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.mesa.b",
+      "rev": 1,
+      "name": "台地·中台",
+      "family": "mesa",
+      "familyName": "台地",
+      "tags": [
+        "山体部件",
+        "台地",
+        "中台"
+      ],
+      "summary": "台地·中台：平顶带台缘台阶的台地块。底面 8 边、半宽 5.5 m / 半深 4.2 m、高 8 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.mesa.b/model.glb",
+        "top": "mountain.mesa.b/top.json",
+        "thumb": "mountain.mesa.b/preview.png",
+        "source": "mountain.mesa.b/model.sculta",
+        "mesh": "mountain.mesa.b/mesh.json"
+      },
+      "size": [
+        10.0265,
+        7.5303,
+        8.0
+      ],
+      "bbox": [
+        -4.9818,
+        -3.7968,
+        5.0447,
+        3.7336
+      ],
+      "height": [
+        0.0,
+        8.0
+      ],
+      "base": {
+        "halfW": 5.5,
+        "halfD": 4.2,
+        "sides": 8
+      },
+      "mesh": {
+        "verts": 32,
+        "faces": 26,
+        "tris": 60
+      },
+      "sha256": {
+        "glb": "84b123907fe5e7abfba5a465a7b3266cc385f09ef9ac8d5d9b75e39ee4ebe5e8",
+        "top": "1d051db68b1686c5268d595d1169f09c28ed94ac05e8ebeefe5c88d1da435966",
+        "thumb": "97f31b17e8a22ff40e0aae54a43d24e32394a8fcbeb10208c7b2ef1d0e1110a8",
+        "source": "255b64dab32f9c1a03091d145391057a4813c06093d48eda2f57e3fa09413ebc",
+        "mesh": "42b299bc04ac463aca3b724ef1b7891409cc3f43cea3b5bfd14c2d65cae230ff"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.mesa.c",
+      "rev": 1,
+      "name": "台地·矮台",
+      "family": "mesa",
+      "familyName": "台地",
+      "tags": [
+        "山体部件",
+        "台地",
+        "矮台"
+      ],
+      "summary": "台地·矮台：平顶带台缘台阶的台地块。底面 7 边、半宽 4.5 m / 半深 3.6 m、高 5 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.mesa.c/model.glb",
+        "top": "mountain.mesa.c/top.json",
+        "thumb": "mountain.mesa.c/preview.png",
+        "source": "mountain.mesa.c/model.sculta",
+        "mesh": "mountain.mesa.c/mesh.json"
+      },
+      "size": [
+        7.9497,
+        6.3878,
+        5.0
+      ],
+      "bbox": [
+        -3.8511,
+        -3.1905,
+        4.0986,
+        3.1973
+      ],
+      "height": [
+        0.0,
+        5.0
+      ],
+      "base": {
+        "halfW": 4.5,
+        "halfD": 3.6,
+        "sides": 7
+      },
+      "mesh": {
+        "verts": 28,
+        "faces": 23,
+        "tris": 52
+      },
+      "sha256": {
+        "glb": "f9724506417cb820bdcc16f5c1152484d4baeb6bc11f23daf1768c0df3a3edc5",
+        "top": "178cbc98c7a36cd37e2a7aa9f8ab76f69e472c2d6ba32d53ee81c017f256acc3",
+        "thumb": "247a760cdc04f909daf9ee86352edff0e57cd07a2076eac3fbfd692d8fb35bd2",
+        "source": "ddc08d55b6cf21c47c70d49484c7a1ee8758d1f0c106bb8b084b6e833249bf11",
+        "mesh": "0983cfeec17288affb7a77a81b8d20092cae19bcc8adcc7af5533bac58a8bdc3"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.mesa.d",
+      "rev": 1,
+      "name": "台地·宽台",
+      "family": "mesa",
+      "familyName": "台地",
+      "tags": [
+        "山体部件",
+        "台地",
+        "宽台"
+      ],
+      "summary": "台地·宽台：平顶带台缘台阶的台地块。底面 9 边、半宽 8 m / 半深 5.6 m、高 9 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.mesa.d/model.glb",
+        "top": "mountain.mesa.d/top.json",
+        "thumb": "mountain.mesa.d/preview.png",
+        "source": "mountain.mesa.d/model.sculta",
+        "mesh": "mountain.mesa.d/mesh.json"
+      },
+      "size": [
+        14.2545,
+        9.6598,
+        9.0
+      ],
+      "bbox": [
+        -7.0396,
+        -4.7384,
+        7.2149,
+        4.9214
+      ],
+      "height": [
+        0.0,
+        9.0
+      ],
+      "base": {
+        "halfW": 8.0,
+        "halfD": 5.6,
+        "sides": 9
+      },
+      "mesh": {
+        "verts": 54,
+        "faces": 47,
+        "tris": 104
+      },
+      "sha256": {
+        "glb": "7d87271876b07d5ef37a8bb25a803cea9c338259ea07a992eb549176a955cb96",
+        "top": "edf33fb9ba24a6fa8cad6014ce7a6c7e37d0677a7fac21d887be4805b7b1d5d6",
+        "thumb": "c918262fd4bba7d995faa7af5a2ac04ed7134c2b5ba56a359cfca53e90d82f87",
+        "source": "3c0bff9d19ab9fceea595a321826db664d24bd8262e750b24933a582d5d94f78",
+        "mesh": "a6411782a8ed63704fa6fe40f14c3491e3e9e86a131e79b397b407de199db58f"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.dome.a",
+      "rev": 1,
+      "name": "弧丘·大",
+      "family": "dome",
+      "familyName": "弧丘",
+      "tags": [
+        "山体部件",
+        "弧丘",
+        "大"
+      ],
+      "summary": "弧丘·大：弧形收圆的矮丘块。底面 9 边、半宽 5 m / 半深 4.4 m、高 6 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.dome.a/model.glb",
+        "top": "mountain.dome.a/top.json",
+        "thumb": "mountain.dome.a/preview.png",
+        "source": "mountain.dome.a/model.sculta",
+        "mesh": "mountain.dome.a/mesh.json"
+      },
+      "size": [
+        9.3466,
+        8.1909,
+        6.0
+      ],
+      "bbox": [
+        -4.6006,
+        -3.8998,
+        4.746,
+        4.2912
+      ],
+      "height": [
+        0.0,
+        6.0
+      ],
+      "base": {
+        "halfW": 5.0,
+        "halfD": 4.4,
+        "sides": 9
+      },
+      "mesh": {
+        "verts": 63,
+        "faces": 56,
+        "tris": 122
+      },
+      "sha256": {
+        "glb": "cef4e0269629ea6dfb7d5b0ded083dbeb38531336dbd6493ec346a9de70251c8",
+        "top": "7f3e91c5d0914f80f4a681faddd3cad31a6006d71b563cce8294da38de947e02",
+        "thumb": "eb7806cddbb0f3551a5d480fa9935e19d8286f21acfae42c36c070cd49a69bf4",
+        "source": "b8cf8c4124717d181c1fe58b56cef3d16c9fe228d488e1f347dad2f8bb00bb67",
+        "mesh": "3d8a88bb4ba63b65415c8040b401ddd59c0bdb2434803aafd04a77c6fad6cfd1"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.dome.b",
+      "rev": 1,
+      "name": "弧丘·小",
+      "family": "dome",
+      "familyName": "弧丘",
+      "tags": [
+        "山体部件",
+        "弧丘",
+        "小"
+      ],
+      "summary": "弧丘·小：弧形收圆的矮丘块。底面 8 边、半宽 4 m / 半深 3.5 m、高 4.5 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.dome.b/model.glb",
+        "top": "mountain.dome.b/top.json",
+        "thumb": "mountain.dome.b/preview.png",
+        "source": "mountain.dome.b/model.sculta",
+        "mesh": "mountain.dome.b/mesh.json"
+      },
+      "size": [
+        7.5269,
+        6.7739,
+        4.5
+      ],
+      "bbox": [
+        -3.7413,
+        -3.367,
+        3.7856,
+        3.407
+      ],
+      "height": [
+        0.0,
+        4.5
+      ],
+      "base": {
+        "halfW": 4.0,
+        "halfD": 3.5,
+        "sides": 8
+      },
+      "mesh": {
+        "verts": 56,
+        "faces": 50,
+        "tris": 108
+      },
+      "sha256": {
+        "glb": "c25c6d4568c7b37e1dfad59e4711810439546fe94284cc0392aeda2aab6c05b3",
+        "top": "08b26c949c5ae1f6c76fdb859df97feb9f4da233da5fe683e4f4542c85ebd0e6",
+        "thumb": "378016f24c4e19343bc527622588347508fa2653608beee2c14a49f0800f9eee",
+        "source": "c674c0a7a96fb1ae9d1f5cea138a090049f0bfb0335b6468f8e58d59643cd76e",
+        "mesh": "b1d4f026d8a3f30fb7036639f45830034ef59c171581642a965e14baa9241a79"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.wedge.a",
+      "rev": 1,
+      "name": "坡·大",
+      "family": "wedge",
+      "familyName": "坡",
+      "tags": [
+        "山体部件",
+        "坡",
+        "大"
+      ],
+      "summary": "坡·大：一侧竖直成崖、另一侧长坡的坡块。底面 8 边、半宽 6 m / 半深 3.5 m、高 7 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.wedge.a/model.glb",
+        "top": "mountain.wedge.a/top.json",
+        "thumb": "mountain.wedge.a/preview.png",
+        "source": "mountain.wedge.a/model.sculta",
+        "mesh": "mountain.wedge.a/mesh.json"
+      },
+      "size": [
+        11.946,
+        6.2709,
+        7.0
+      ],
+      "bbox": [
+        -5.9703,
+        -3.1853,
+        5.9757,
+        3.0856
+      ],
+      "height": [
+        0.0,
+        7.0
+      ],
+      "base": {
+        "halfW": 6.0,
+        "halfD": 3.5,
+        "sides": 8
+      },
+      "mesh": {
+        "verts": 64,
+        "faces": 58,
+        "tris": 124
+      },
+      "sha256": {
+        "glb": "2a6fca28b2278422d6db5073f796627066da78d0da658693df9db787697962f2",
+        "top": "b569ab07b6229016ed85d72d93fa5bcb31a6ca23a7723a3df0ab38cc332beb40",
+        "thumb": "e8db086d7c89cfe3d8064286cb033bc735035f6cd231cffcf59bae9e4360c250",
+        "source": "81d0834157a3d1d3adbc5c84b36f4f08ae85eadfff4f0174cd03e9187d36ac70",
+        "mesh": "dec68099c95762823da52d75d661be63f8cf0a7aecbb8fabfedb21963142c21d"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.wedge.b",
+      "rev": 1,
+      "name": "坡·小",
+      "family": "wedge",
+      "familyName": "坡",
+      "tags": [
+        "山体部件",
+        "坡",
+        "小"
+      ],
+      "summary": "坡·小：一侧竖直成崖、另一侧长坡的坡块。底面 7 边、半宽 4.5 m / 半深 3 m、高 5 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.wedge.b/model.glb",
+        "top": "mountain.wedge.b/top.json",
+        "thumb": "mountain.wedge.b/preview.png",
+        "source": "mountain.wedge.b/model.sculta",
+        "mesh": "mountain.wedge.b/mesh.json"
+      },
+      "size": [
+        8.3355,
+        5.1869,
+        5.0
+      ],
+      "bbox": [
+        -4.4469,
+        -2.4409,
+        3.8887,
+        2.746
+      ],
+      "height": [
+        0.0,
+        5.0
+      ],
+      "base": {
+        "halfW": 4.5,
+        "halfD": 3.0,
+        "sides": 7
+      },
+      "mesh": {
+        "verts": 56,
+        "faces": 51,
+        "tris": 108
+      },
+      "sha256": {
+        "glb": "c0678bcc2b4a398e50c1f4d11b8a43693a467b84330f7da809670a53605d2b96",
+        "top": "5c40a3febd4efbe880f9af4f2a9301bd2f517e3a7d273adcd8a8a017de0172d4",
+        "thumb": "91785cee034878e77b7ad0cec34b96e0e521895b5690e71729276eef8ccabf8f",
+        "source": "769e8c5a2250fc0b9f540f5d3f0867346aa0b81be673f09608ca6535c79cb39b",
+        "mesh": "e94d1c7caebe97bee0e88ccb2a6b2d55e870a6615318481fe6417181a6d4a01a"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.rock.l",
+      "rev": 1,
+      "name": "岩石·大",
+      "family": "rock",
+      "familyName": "岩石",
+      "tags": [
+        "山体部件",
+        "岩石",
+        "大"
+      ],
+      "summary": "岩石·大：独立岩石障碍，落地挡路。底面 6 边、半宽 1.9 m / 半深 1.6 m、高 2.3 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.rock.l/model.glb",
+        "top": "mountain.rock.l/top.json",
+        "thumb": "mountain.rock.l/preview.png",
+        "source": "mountain.rock.l/model.sculta",
+        "mesh": "mountain.rock.l/mesh.json"
+      },
+      "size": [
+        3.28,
+        2.2348,
+        2.3
+      ],
+      "bbox": [
+        -1.8219,
+        -1.0433,
+        1.4581,
+        1.1915
+      ],
+      "height": [
+        0.0,
+        2.3
+      ],
+      "base": {
+        "halfW": 1.9,
+        "halfD": 1.6,
+        "sides": 6
+      },
+      "mesh": {
+        "verts": 40,
+        "faces": 76,
+        "tris": 76
+      },
+      "sha256": {
+        "glb": "3dd4e49f39cdf2e9a5e7f7ec7743af16702624fa22c17ab00ad573219a5eb4a8",
+        "top": "4d3b1a80e2962910c90cca4edc7d9f8f7d9f983f20fdcc230271504300169b11",
+        "thumb": "c8de33880c0cd617509dce173ae5ea1768adff621b8d00acf8e8cac2523bcfbc",
+        "source": "ebe0f9f2f63baffca31aaab4f5830bc2ab5f8693739c6c4d1970163052374fa7",
+        "mesh": "d85f584cd3c8e305e0e36f18e0272a1eaf7fd166ad8cf867e7b1cabce08e1777"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.rock.m",
+      "rev": 1,
+      "name": "岩石·中",
+      "family": "rock",
+      "familyName": "岩石",
+      "tags": [
+        "山体部件",
+        "岩石",
+        "中"
+      ],
+      "summary": "岩石·中：独立岩石障碍，落地挡路。底面 6 边、半宽 1.2 m / 半深 1 m、高 1.5 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.rock.m/model.glb",
+        "top": "mountain.rock.m/top.json",
+        "thumb": "mountain.rock.m/preview.png",
+        "source": "mountain.rock.m/model.sculta",
+        "mesh": "mountain.rock.m/mesh.json"
+      },
+      "size": [
+        2.1544,
+        1.6182,
+        1.5
+      ],
+      "bbox": [
+        -1.0457,
+        -0.8137,
+        1.1087,
+        0.8045
+      ],
+      "height": [
+        0.0,
+        1.5
+      ],
+      "base": {
+        "halfW": 1.2,
+        "halfD": 1.0,
+        "sides": 6
+      },
+      "mesh": {
+        "verts": 34,
+        "faces": 64,
+        "tris": 64
+      },
+      "sha256": {
+        "glb": "b2b54f3f7c9762ff51507b1599822f7abbd1b40eef1c9f42c30c31f67d9d6e4f",
+        "top": "eb6554db7afaf2bb6d65d5804a34420899b68da292369e556f68999f20b5cddb",
+        "thumb": "f0b6fe4e1323072cf83d2f63757a8f72f88d798bf7bfcdff7cab32e84f78c17d",
+        "source": "780e916fc818596f737b1fa76f7287e31f380e799737a505f54fad71993a3732",
+        "mesh": "5305701a2a4976ae5158dacb2448a6e617c08d299990b05437556dd6009786e4"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.rock.s",
+      "rev": 1,
+      "name": "岩石·小",
+      "family": "rock",
+      "familyName": "岩石",
+      "tags": [
+        "山体部件",
+        "岩石",
+        "小"
+      ],
+      "summary": "岩石·小：独立岩石障碍，落地挡路。底面 5 边、半宽 0.6 m / 半深 0.5 m、高 0.75 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.rock.s/model.glb",
+        "top": "mountain.rock.s/top.json",
+        "thumb": "mountain.rock.s/preview.png",
+        "source": "mountain.rock.s/model.sculta",
+        "mesh": "mountain.rock.s/mesh.json"
+      },
+      "size": [
+        0.8591,
+        0.8024,
+        0.75
+      ],
+      "bbox": [
+        -0.4059,
+        -0.3787,
+        0.4533,
+        0.4238
+      ],
+      "height": [
+        0.0,
+        0.75
+      ],
+      "base": {
+        "halfW": 0.6,
+        "halfD": 0.5,
+        "sides": 5
+      },
+      "mesh": {
+        "verts": 21,
+        "faces": 38,
+        "tris": 38
+      },
+      "sha256": {
+        "glb": "ad28b6063a11bb9328fb5805a82525c231e665239128d44aac8bd7253743d0c9",
+        "top": "e54739baf61e0ce8f43aadbf19055e4096a8e59eab05539d9bbce6e6f942457d",
+        "thumb": "c04cb5a16949186a5867539677a6d77311c59d4fb84c8c06a44cbbf34eb3c56c",
+        "source": "21d5ade28a0f5fec1385f11097cc4c00ad9474f2cb86e76ac39a1f9db6d78d60",
+        "mesh": "7aaf568a3b59b1cf39a80cd938a07e964755a047f4d8b847e2d8a416f68ea66a"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.scree.a",
+      "rev": 1,
+      "name": "碎石·小",
+      "family": "scree",
+      "familyName": "碎石",
+      "tags": [
+        "山体部件",
+        "碎石",
+        "小"
+      ],
+      "summary": "碎石·小：岩脚零星碎石，落地挡路。底面 5 边、半宽 0.32 m / 半深 0.27 m、高 0.33 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.scree.a/model.glb",
+        "top": "mountain.scree.a/top.json",
+        "thumb": "mountain.scree.a/preview.png",
+        "source": "mountain.scree.a/model.sculta",
+        "mesh": "mountain.scree.a/mesh.json"
+      },
+      "size": [
+        0.5101,
+        0.4187,
+        0.33
+      ],
+      "bbox": [
+        -0.2519,
+        -0.1879,
+        0.2582,
+        0.2308
+      ],
+      "height": [
+        0.0,
+        0.33
+      ],
+      "base": {
+        "halfW": 0.32,
+        "halfD": 0.27,
+        "sides": 5
+      },
+      "mesh": {
+        "verts": 20,
+        "faces": 36,
+        "tris": 36
+      },
+      "sha256": {
+        "glb": "7666a501301f3cd4abea24dcb1aa911a7903a7ce9ffd29021ac85ac33fd843f9",
+        "top": "d42eadc31bf9737e6f36fc6b62022bbbba41d169d605a2fca2b4ef09fcdac0ad",
+        "thumb": "c264bba8191e389fcbce55bc3d2c6d4f646644758bdfeb3b918c5caa86fdc4d3",
+        "source": "b796c39e816dcc90548cb572ad1b8a5d21e469b83d7790b58d61b2d998d190d1",
+        "mesh": "30d75bb1ea71a2f076d69adccccb4afb597e8573a3a9353cdd64f614b0c94496"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    },
+    {
+      "id": "mountain.scree.b",
+      "rev": 1,
+      "name": "碎石·大",
+      "family": "scree",
+      "familyName": "碎石",
+      "tags": [
+        "山体部件",
+        "碎石",
+        "大"
+      ],
+      "summary": "碎石·大：岩脚零星碎石，落地挡路。底面 5 边、半宽 0.46 m / 半深 0.37 m、高 0.47 m。",
+      "origin": "builtin",
+      "files": {
+        "glb": "mountain.scree.b/model.glb",
+        "top": "mountain.scree.b/top.json",
+        "thumb": "mountain.scree.b/preview.png",
+        "source": "mountain.scree.b/model.sculta",
+        "mesh": "mountain.scree.b/mesh.json"
+      },
+      "size": [
+        0.7421,
+        0.6307,
+        0.47
+      ],
+      "bbox": [
+        -0.3617,
+        -0.316,
+        0.3804,
+        0.3147
+      ],
+      "height": [
+        0.0,
+        0.47
+      ],
+      "base": {
+        "halfW": 0.46,
+        "halfD": 0.37,
+        "sides": 5
+      },
+      "mesh": {
+        "verts": 21,
+        "faces": 38,
+        "tris": 38
+      },
+      "sha256": {
+        "glb": "a57662f9848554d550bf6dec230ed305a73daa03f7d40a8cce585f7d1804a91a",
+        "top": "11d35170d35c9b7b6f635a35d9b86d9ac85d4d38ec91811ef7db6564089cf031",
+        "thumb": "8274707b9104eceba68fdd2ce42ba06b52b66ed657695489c10041555ce1839a",
+        "source": "ca02b915b0c4a7385571de0367a32a03c5266824385f6886ba97b0c05c94d271",
+        "mesh": "8c0108f997a556c97b4ec8493b8082a2f936110679da920d4578ae51a1af1318"
+      },
+      "anchor": "bottom-center",
+      "forward": "+X"
+    }
+  ]
+}

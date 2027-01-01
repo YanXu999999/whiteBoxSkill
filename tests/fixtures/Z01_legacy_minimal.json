@@ -1,0 +1,227 @@
+{
+  "schema": "level-whitebox/1",
+  "meta": {
+    "levelId": "Z01",
+    "name": "Z01 最小老格式样例",
+    "version": 1,
+    "notes": "测试夹具：最小老格式关卡，只作旧数据转换输入（路线 areas + value 情绪点 + 引导 links 关联物写法）"
+  },
+  "budget": {
+    "contentDensity": {
+      "off": true
+    }
+  },
+  "areas": [
+    {
+      "id": "A1",
+      "name": "前厅",
+      "kind": "teaching",
+      "aabb": [
+        0,
+        20,
+        -10,
+        10,
+        0,
+        6
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "侧廊",
+      "kind": "explore",
+      "aabb": [
+        20,
+        40,
+        -10,
+        10,
+        0,
+        6
+      ]
+    }
+  ],
+  "flow": {
+    "nodes": [
+      {
+        "id": "N1",
+        "label": "开始",
+        "role": "start",
+        "areaId": "A1"
+      },
+      {
+        "id": "N2",
+        "label": "前厅",
+        "type": "teaching",
+        "areaId": "A1",
+        "seconds": 30
+      },
+      {
+        "id": "N3",
+        "label": "侧廊",
+        "type": "explore",
+        "areaId": "A2",
+        "seconds": 30
+      },
+      {
+        "id": "N4",
+        "label": "结束",
+        "role": "end",
+        "areaId": "A2"
+      }
+    ],
+    "edges": [
+      {
+        "from": "N1",
+        "to": "N2",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N2",
+        "to": "N3",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N3",
+        "to": "N4",
+        "route": "main",
+        "direction": "one-way"
+      }
+    ]
+  },
+  "birdseye": {
+    "shapes": [
+      {
+        "id": "S1",
+        "areaId": "A1",
+        "kind": "floor",
+        "aabb": [
+          0,
+          20,
+          -10,
+          10,
+          0,
+          0.4
+        ],
+        "rot": 0
+      },
+      {
+        "id": "S2",
+        "areaId": "A2",
+        "kind": "floor",
+        "aabb": [
+          20,
+          40,
+          -10,
+          10,
+          0,
+          0.4
+        ],
+        "rot": 0
+      },
+      {
+        "id": "S3",
+        "areaId": "A2",
+        "kind": "wall",
+        "aabb": [
+          39,
+          40,
+          -10,
+          10,
+          0,
+          3
+        ],
+        "rot": 0
+      }
+    ],
+    "markers": [
+      {
+        "id": "M1",
+        "areaId": "A1",
+        "kind": "spawn",
+        "pos": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "M2",
+        "areaId": "A2",
+        "kind": "collect",
+        "pos": [
+          30,
+          0,
+          0
+        ],
+        "tier": "important"
+      }
+    ]
+  },
+  "topology": {
+    "nodeLevel": "area",
+    "links": [
+      {
+        "id": "L1",
+        "from": "A1",
+        "to": "A2",
+        "direction": "two-way"
+      }
+    ],
+    "exits": [
+      {
+        "id": "X1",
+        "node": "A2",
+        "gate": "one-way"
+      }
+    ],
+    "start": "A1"
+  },
+  "routes": [
+    {
+      "id": "R-main",
+      "kind": "main",
+      "name": "主线：前厅 → 侧廊",
+      "areas": [
+        "A1",
+        "A2"
+      ],
+      "emotion": [
+        {
+          "at": "A2",
+          "label": "紧张",
+          "value": 4
+        }
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "id": "G1",
+      "name": "入口指路",
+      "category": "wayfind",
+      "intent": "让玩家看见去侧廊的路",
+      "note": "",
+      "pos": [
+        4,
+        0,
+        0
+      ],
+      "routeId": "R-main",
+      "at": 1,
+      "verdict": "valid",
+      "links": [
+        {
+          "type": "marker",
+          "id": "M2",
+          "role": "goal"
+        },
+        {
+          "type": "shape",
+          "id": "S3",
+          "role": "landmark"
+        }
+      ]
+    }
+  ]
+}

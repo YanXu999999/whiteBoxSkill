@@ -1,0 +1,546 @@
+{
+  "schema": "level-whitebox/1",
+  "meta": {
+    "levelId": "K01",
+    "name": "多锁钥样例",
+    "version": 1,
+    "updatedAt": "2026-11-29T00:00:00+08:00",
+    "approvedAt": null,
+    "approvedBy": null,
+    "author": "",
+    "engine": "5.9",
+    "notes": "测试夹具：三把钥匙 + 双锁门 + 单锁门；故意不放关键钥匙收集物"
+  },
+  "metrics": {
+    "capsuleRadius": 42,
+    "capsuleHalfHeight": 96,
+    "walkSpeed": 600,
+    "runSpeed": 900,
+    "jumpZ": 420,
+    "gravity": -1960,
+    "apexHangTime": 0.2,
+    "maxStep": 45,
+    "maxSlopeDeg": 44,
+    "cameraArm": 300,
+    "cameraOffset": [
+      0,
+      0,
+      64
+    ]
+  },
+  "coordinates": {
+    "forward": "X",
+    "right": "Y",
+    "up": "Z",
+    "zDatum": "playerFeet",
+    "metersPerCell": 1,
+    "snapCm": 10,
+    "originNote": "入口 X=0,Y=0"
+  },
+  "target": {
+    "minutesMin": 3,
+    "minutesMax": 6,
+    "difficulty": "normal",
+    "tier": "target",
+    "platform": "PC"
+  },
+  "areas": [
+    {
+      "id": "A1",
+      "name": "前厅",
+      "kind": "teaching",
+      "aabb": [
+        0,
+        20,
+        -10,
+        10,
+        0,
+        8
+      ],
+      "note": ""
+    },
+    {
+      "id": "A2",
+      "name": "钥匙厅",
+      "kind": "explore",
+      "aabb": [
+        20,
+        40,
+        -10,
+        10,
+        0,
+        12
+      ],
+      "note": ""
+    },
+    {
+      "id": "A3",
+      "name": "上层回廊",
+      "kind": "secret",
+      "aabb": [
+        40,
+        60,
+        -10,
+        10,
+        10,
+        24
+      ],
+      "note": ""
+    },
+    {
+      "id": "A4",
+      "name": "桥头",
+      "kind": "climax",
+      "aabb": [
+        60,
+        80,
+        -10,
+        10,
+        -6,
+        4
+      ],
+      "note": ""
+    }
+  ],
+  "flow": {
+    "layout": "layered",
+    "nodes": [
+      {
+        "id": "N0",
+        "label": "关卡开始",
+        "role": "start",
+        "areaId": "A1"
+      },
+      {
+        "id": "N1",
+        "label": "前厅过渡",
+        "type": "transition",
+        "areaId": "A1",
+        "seconds": 30
+      },
+      {
+        "id": "N2",
+        "label": "钥匙厅",
+        "type": "explore",
+        "areaId": "A2",
+        "seconds": 60,
+        "access": {
+          "kind": "key",
+          "id": "B"
+        }
+      },
+      {
+        "id": "N3",
+        "label": "取钥匙 A",
+        "type": "explore",
+        "areaId": "A2",
+        "seconds": 30,
+        "access": {
+          "kind": "key",
+          "id": "A"
+        }
+      },
+      {
+        "id": "N4",
+        "label": "取钥匙 B",
+        "type": "explore",
+        "areaId": "A3",
+        "seconds": 30,
+        "access": {
+          "kind": "lock",
+          "requires": [
+            "A"
+          ]
+        }
+      },
+      {
+        "id": "N5",
+        "label": "取钥匙 C",
+        "type": "explore",
+        "areaId": "A3",
+        "seconds": 30,
+        "access": {
+          "kind": "key",
+          "id": "C"
+        }
+      },
+      {
+        "id": "N6",
+        "label": "双锁门",
+        "type": "combat",
+        "areaId": "A3",
+        "seconds": 60,
+        "access": {
+          "kind": "lock",
+          "requires": [
+            "B",
+            "C"
+          ]
+        }
+      },
+      {
+        "id": "N7",
+        "label": "钥匙门 A",
+        "type": "combat",
+        "areaId": "A4",
+        "seconds": 60,
+        "access": {
+          "kind": "lock",
+          "requires": [
+            "A"
+          ]
+        }
+      },
+      {
+        "id": "N90",
+        "label": "关卡结束",
+        "role": "end",
+        "areaId": "A4"
+      }
+    ],
+    "edges": [
+      {
+        "from": "N0",
+        "to": "N1",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N1",
+        "to": "N2",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N2",
+        "to": "N3",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N3",
+        "to": "N4",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N4",
+        "to": "N5",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N5",
+        "to": "N6",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N6",
+        "to": "N7",
+        "route": "main",
+        "direction": "one-way"
+      },
+      {
+        "from": "N7",
+        "to": "N90",
+        "route": "main",
+        "direction": "one-way"
+      }
+    ]
+  },
+  "birdseye": {
+    "shapes": [
+      {
+        "id": "S01",
+        "areaId": "A1",
+        "kind": "floor",
+        "aabb": [
+          0,
+          20,
+          -10,
+          10,
+          -1,
+          0
+        ]
+      },
+      {
+        "id": "S02",
+        "areaId": "A2",
+        "kind": "floor",
+        "aabb": [
+          20,
+          40,
+          -10,
+          10,
+          -1,
+          0
+        ]
+      },
+      {
+        "id": "S03",
+        "areaId": "A2",
+        "kind": "stair",
+        "aabb": [
+          20,
+          40,
+          -2,
+          2,
+          0,
+          10
+        ]
+      },
+      {
+        "id": "S04",
+        "areaId": "A3",
+        "kind": "floor",
+        "aabb": [
+          40,
+          60,
+          -10,
+          10,
+          10,
+          11
+        ]
+      },
+      {
+        "id": "S05",
+        "areaId": "A4",
+        "kind": "wall",
+        "aabb": [
+          60,
+          61,
+          -10,
+          10,
+          -6,
+          4
+        ]
+      },
+      {
+        "id": "S06",
+        "areaId": "A4",
+        "kind": "prop",
+        "aabb": [
+          70,
+          74,
+          -4,
+          0,
+          -6,
+          -2
+        ]
+      }
+    ],
+    "markers": [
+      {
+        "id": "M1",
+        "areaId": "A1",
+        "kind": "spawn",
+        "pos": [
+          2,
+          0,
+          0
+        ],
+        "ref": "出生点",
+        "note": ""
+      }
+    ]
+  },
+  "topology": {
+    "nodeLevel": "area",
+    "links": [
+      {
+        "id": "L1",
+        "from": "A1",
+        "to": "A2",
+        "direction": "two-way"
+      },
+      {
+        "id": "L2",
+        "from": "A2",
+        "to": "A3",
+        "via": "S03",
+        "direction": "one-way"
+      },
+      {
+        "id": "L3",
+        "from": "A3",
+        "to": "A4",
+        "via": "S05",
+        "direction": "one-way"
+      }
+    ],
+    "exits": [
+      {
+        "id": "X1",
+        "node": "A4",
+        "gate": "one-way"
+      }
+    ],
+    "start": "A1"
+  },
+    "routeNodes": [
+    {
+      "id": "N1",
+      "kind": "main",
+      "name": "主路 1",
+      "pos": [
+        10,
+        0
+      ],
+      "start": true,
+      "end": false,
+      "emotion": []
+    },
+    {
+      "id": "N2",
+      "kind": "main",
+      "name": "主路 2",
+      "pos": [
+        30,
+        0
+      ],
+      "start": false,
+      "end": false,
+      "emotion": [
+        {
+          "label": "紧张"
+        }
+      ]
+    },
+    {
+      "id": "N3",
+      "kind": "main",
+      "name": "主路 3",
+      "pos": [
+        50,
+        0
+      ],
+      "start": false,
+      "end": false,
+      "emotion": [
+        {
+          "label": "放松"
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "kind": "main",
+      "name": "主路 4",
+      "pos": [
+        70,
+        0
+      ],
+      "start": false,
+      "end": true,
+      "emotion": []
+    }
+  ],
+  "routeEdges": [
+    {
+      "id": "E1",
+      "a": "N1",
+      "b": "N2",
+      "oneWay": false
+    },
+    {
+      "id": "E2",
+      "a": "N2",
+      "b": "N3",
+      "oneWay": false
+    },
+    {
+      "id": "E3",
+      "a": "N3",
+      "b": "N4",
+      "oneWay": false
+    }
+  ],
+  "budget": {
+    "contentDensity": {
+      "off": true
+    }
+  },
+  "legend": {
+    "floor": {
+      "color": [
+        0.871,
+        0.859,
+        0.827
+      ],
+      "label": "可走面"
+    },
+    "wall": {
+      "color": [
+        0.451,
+        0.49,
+        0.533
+      ],
+      "label": "墙体"
+    },
+    "doorway": {
+      "color": [
+        0.247,
+        0.561,
+        0.612
+      ],
+      "label": "门洞"
+    },
+    "window": {
+      "color": [
+        0.475,
+        0.659,
+        0.722
+      ],
+      "label": "窗"
+    },
+    "ramp": {
+      "color": [
+        0.824,
+        0.761,
+        0.647
+      ],
+      "label": "坡道"
+    },
+    "stair": {
+      "color": [
+        0.702,
+        0.639,
+        0.518
+      ],
+      "label": "楼梯"
+    },
+    "platform": {
+      "color": [
+        0.918,
+        0.906,
+        0.882
+      ],
+      "label": "平台"
+    },
+    "bridge": {
+      "color": [
+        0.776,
+        0.812,
+        0.847
+      ],
+      "label": "桥"
+    },
+    "railing": {
+      "color": [
+        0.353,
+        0.388,
+        0.427
+      ],
+      "label": "栏杆"
+    },
+    "prop": {
+      "color": [
+        0.286,
+        0.318,
+        0.353
+      ],
+      "label": "占位物"
+    }
+  }
+}

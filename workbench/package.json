@@ -1,0 +1,26 @@
+{
+  "name": "level-whitebox-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "description": "关卡白盒工作台 — 进引擎之前的中间件（引擎无关，适配 UE / Unity）",
+  "main": "src/main/main.js",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "npm run build && electron .",
+    "package": "node tools/build.mjs && node tools/package.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^33.2.0",
+    "esbuild": "^0.24.0"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true,
+    "esbuild@0.24.2": true
+  }
+}

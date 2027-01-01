@@ -1,0 +1,15 @@
+# 构建产物
+/src/renderer/bundle.js
+/preview/
+/runtime/
+
+# 依赖
+/node_modules/
+
+# 打包输出
+/dist/
+/dist-next/
+/dist-old/
+
+# 打包用的本地 Electron zip 缓存
+/build/

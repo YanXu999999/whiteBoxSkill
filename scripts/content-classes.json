@@ -1,0 +1,192 @@
+{
+  "schema": "level-whitebox-content-classes/1",
+  "note": "内容类注册表：工作台（JS）与脚本（Python）同源。class=none 表示有类型但不出占位；class=other 是未注册类型的兜底。",
+  "classes": [
+    {
+      "class": "enemy",
+      "kinds": [
+        "encounter"
+      ],
+      "shape": "cylinder",
+      "size": [
+        1,
+        1,
+        2
+      ],
+      "tierSizes": {
+        "weak": [
+          0.8,
+          0.8,
+          1.6
+        ],
+        "normal": [
+          1,
+          1,
+          1.8
+        ],
+        "strong": [
+          1.2,
+          1.2,
+          2
+        ],
+        "elite": [
+          1.4,
+          1.4,
+          2.2
+        ],
+        "boss": [
+          2.4,
+          2.4,
+          3.2
+        ],
+        "core_boss": [
+          3.2,
+          3.2,
+          4
+        ]
+      },
+      "color": "#ff5d5d",
+      "label": "敌人",
+      "collide": true
+    },
+    {
+      "class": "mechanism",
+      "kinds": [
+        "challenge"
+      ],
+      "shape": "box",
+      "size": [
+        1.4,
+        1.4,
+        1.8
+      ],
+      "color": "#59c2d9",
+      "label": "玩法机关",
+      "collide": false
+    },
+    {
+      "class": "scene",
+      "kinds": [
+        "collect"
+      ],
+      "shape": "cone",
+      "size": [
+        1.2,
+        1.2,
+        1.6
+      ],
+      "color": "#59c2d9",
+      "label": "收集",
+      "collide": false
+    },
+    {
+      "class": "npc",
+      "kinds": [
+        "npc"
+      ],
+      "shape": "cylinder",
+      "size": [
+        0.6,
+        0.6,
+        1.8
+      ],
+      "color": "#4fd1a5",
+      "label": "NPC",
+      "collide": false
+    },
+    {
+      "class": "quest",
+      "kinds": [
+        "quest"
+      ],
+      "shape": "cylinder",
+      "size": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "color": "#f0a63c",
+      "label": "任务点",
+      "collide": false
+    },
+    {
+      "class": "cutscene",
+      "kinds": [
+        "cutscene"
+      ],
+      "shape": "cone",
+      "size": [
+        2,
+        2,
+        2
+      ],
+      "color": "#a77bff",
+      "label": "演出",
+      "collide": false
+    },
+    {
+      "class": "camera",
+      "kinds": [
+        "camera"
+      ],
+      "shape": "cone",
+      "size": [
+        2,
+        2,
+        1.6
+      ],
+      "color": "#59e0a0",
+      "label": "镜头",
+      "collide": false
+    },
+    {
+      "class": "audio",
+      "kinds": [
+        "audio"
+      ],
+      "shape": "cylinder",
+      "size": [
+        1,
+        1,
+        1.2
+      ],
+      "color": "#e8e05a",
+      "label": "音频",
+      "collide": false
+    },
+    {
+      "class": "none",
+      "kinds": [
+        "spawn",
+        "checkpoint",
+        "respawn",
+        "label",
+        "interact",
+        "light",
+        "concept"
+      ],
+      "shape": "none",
+      "size": [
+        0,
+        0,
+        0
+      ],
+      "color": null,
+      "label": "不出占位",
+      "collide": false
+    },
+    {
+      "class": "other",
+      "kinds": [],
+      "shape": "box",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "color": "#8b98a8",
+      "label": "未注册",
+      "collide": false
+    }
+  ]
+}

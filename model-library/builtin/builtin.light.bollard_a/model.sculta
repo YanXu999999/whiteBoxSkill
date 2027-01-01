@@ -1,0 +1,9 @@
+# 矮柱灯 — 光源批0 样品（Sculta-Pipe 源文件）
+# 摆放基准：底面中心在原点；+X 为正面，+Z 向上；单位米。
+# 墩子高 0.8 m、直径 0.5 m；墩子上放照明设施；总高约 1.13 m。
+pedestal = cyl(0.25, 0.80, at=(0, 0, 0.40)) | mat("bollard_stone", color=(0.44, 0.44, 0.42), roughness=0.85)
+collar = cyl(0.20, 0.06, at=(0, 0, 0.83)) | mat("lamp_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+lantern_glow = cyl(0.14, 0.16, at=(0, 0, 0.94)) | mat("lamp_glow", color=(1.0, 0.84, 0.48), emissive=(1.0, 0.72, 0.28), roughness=0.3)
+cap = cone(0.18, 0.07, 0.06, at=(0, 0, 1.05)) | mat("lamp_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+finial = sphere(0.035, at=(0, 0, 1.095)) | mat("lamp_iron", color=(0.16, 0.17, 0.19), metallic=0.6, roughness=0.5)
+model = union([pedestal, collar, lantern_glow, cap, finial])

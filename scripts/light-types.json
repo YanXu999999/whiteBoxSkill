@@ -1,0 +1,144 @@
+{
+  "schema": "level-whitebox-light-types/1",
+  "note": "照明类型表（唯一真值）：工作台界面、校验器、构建包都读这一份。类型 / 样式 / 默认光参数只在这里改；样式清单可扩展。",
+  "types": [
+    {
+      "type": "street_lamp",
+      "label": "路灯",
+      "mount": "ground",
+      "styles": [
+        {
+          "style": "default",
+          "label": "立柱吊灯",
+          "model": "builtin.light.street_lamp_a",
+          "glow": "warm",
+          "light": {
+            "intensityCd": 60,
+            "color": [
+              255,
+              190,
+              95
+            ],
+            "rangeM": 8
+          },
+          "blocks": true,
+          "mountHeightM": 0,
+          "size": [
+            0.92,
+            0.5,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "type": "bollard",
+      "label": "矮柱灯",
+      "mount": "ground",
+      "styles": [
+        {
+          "style": "default",
+          "label": "墩子灯",
+          "model": "builtin.light.bollard_a",
+          "glow": "warm",
+          "light": {
+            "intensityCd": 7,
+            "color": [
+              255,
+              190,
+              95
+            ],
+            "rangeM": 4
+          },
+          "blocks": true,
+          "mountHeightM": 0,
+          "size": [
+            0.5,
+            0.5,
+            1.13
+          ]
+        }
+      ]
+    },
+    {
+      "type": "wall_light",
+      "label": "壁灯",
+      "mount": "wall",
+      "styles": [
+        {
+          "style": "lamp",
+          "label": "灯",
+          "model": "builtin.light.wall_lamp_a",
+          "glow": "warm",
+          "light": {
+            "intensityCd": 6,
+            "color": [
+              255,
+              190,
+              95
+            ],
+            "rangeM": 5
+          },
+          "blocks": false,
+          "mountHeightM": 2.4,
+          "size": [
+            0.35,
+            0.38,
+            0.5
+          ]
+        },
+        {
+          "style": "torch",
+          "label": "火把",
+          "model": "builtin.light.wall_torch_a",
+          "glow": "orange",
+          "light": {
+            "intensityCd": 6,
+            "color": [
+              255,
+              110,
+              35
+            ],
+            "rangeM": 5
+          },
+          "blocks": false,
+          "mountHeightM": 2.2,
+          "size": [
+            0.4612,
+            0.17,
+            0.7137
+          ]
+        }
+      ]
+    },
+    {
+      "type": "campfire",
+      "label": "篝火",
+      "mount": "ground",
+      "styles": [
+        {
+          "style": "default",
+          "label": "柴堆火",
+          "model": "builtin.light.campfire_a",
+          "glow": "orange",
+          "light": {
+            "intensityCd": 8,
+            "color": [
+              255,
+              110,
+              35
+            ],
+            "rangeM": 7
+          },
+          "blocks": true,
+          "mountHeightM": 0,
+          "size": [
+            1,
+            1,
+            0.6
+          ]
+        }
+      ]
+    }
+  ]
+}
